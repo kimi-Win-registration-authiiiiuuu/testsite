@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kamaaikendra corporation Bank Withdrawal page</title>
+
+  <!-- Icons / libs (unchanged) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
+  <!-- Firebase SDK (unchanged) -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+  <link rel="stylesheet" href="withdraw.css">
+</head>
+<body>
+
+  <!-- FAB (unchanged structure/IDs) -->
+  <div class="fab-container">
+    <button class="fab-button" id="fab"></button>
+  </div>
+
+  <!-- Back and records actions (IDs kept) -->
+  <a class="back-button" href="#"><i class="fas fa-angle-left"></i></a>
+  <button class="records-button" id="viewRecordsBtn"><i class="fas fa-book"></i></button>
+
+  <!-- Loading Screen (IDs unchanged) -->
+  <div class="loading-screen" id="loadingScreen">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrmw250uhAGFPSnWELpvvetMOTTb17bF6s6DUa_lI-EV8XA9mVueO0FTlNG9viGfJkBPf8SZWDXBLnr7basToREnNcTjGkFRQDmc8ecMgiemUJwgE-AsWxHEJWvoh_LMleafDMutUk7kbTAWuU79K10KqrjSTK4emQPX1alwn-Qz_OCW-8HAIuLANJl3U/s16000/1000095879.png" alt="App Logo" class="loading-logo">
+    <div class="loading-message">Loading your withdrawal dashboard...</div>
+    <div class="loading-progress"><div class="loading-progress-bar" id="loadingProgress"></div></div>
+    <div class="loading-ads">Fast withdrawals processed within minutes<br>Trusted by millions worldwide.</div>
+  </div>
+
+  <!-- Main Withdrawal Section -->
+  <div class="container" id="mainContainer">
+    <header>
+      <div class="logo">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrmw250uhAGFPSnWELpvvetMOTTb17bF6s6DUa_lI-EV8XA9mVueO0FTlNG9viGfJkBPf8SZWDXBLnr7basToREnNcTjGkFRQDmc8ecMgiemUJwgE-AsWxHEJWvoh_LMleafDMutUk7kbTAWuU79K10KqrjSTK4emQPX1alwn-Qz_OCW-8HAIuLANJl3U/s16000/1000095879.png" alt="BankPay Logo">
+        BANK WITHDRAWALS
+      </div>
+      <div class="header-actions"></div>
+    </header>
+
+<!-- BANK/UPI DETAILS DISPLAY CARD -->
+<div class="bank-details-display" id="bankDetailsDisplay">
+  <!-- TITLE BAR -Not needed anymore as the Title is dorectly show on Tab-->
+  <!-- NEW: Method Selection Tabs -->
+    <div class="method-tabs" id="methodTabs">
+      <button class="method-tab active" data-method="imps">IMPS</button>
+      <button class="method-tab" data-method="upi">UPI</button>
+    </div>
+
+  <!-- INNER CONTENT AREA -->
+  <div class="bank-card-body" id="bankDetailsContent">
+    <!-- IMPS Details (default) -->
+    <div class="bank-row imps-details">
+      <div class="bank-label">Account No</div>
+      <div class="bank-value" id="displayAccountNumber">Not Set Yet</div>
+    </div>
+
+    <div class="bank-row imps-details">
+      <div class="bank-label">Name</div>
+      <div class="bank-value" id="displayAccountName">Not Set Yet</div>
+    </div>
+
+    <div class="bank-row imps-details">
+      <div class="bank-label">IFSC</div>
+      <div class="bank-value" id="displayIfsc">Not Set Yet</div>
+    </div>
+
+    <!-- UPI Details (hidden by default) -->
+    <div class="bank-row upi-details" style="display: none;">
+      <div class="bank-label">UPI ID</div>
+      <div class="bank-value" id="displayUpiId">Not Set Yet</div>
+    </div>
+
+    <div class="bank-row upi-details" style="display: none;">
+      <div class="bank-label">Name</div>
+      <div class="bank-value" id="displayUpiName">Not Set Yet</div>
+    </div>
+
+    <!-- RIGHT ARROW -->
+    <button class="edit-bank-btn" id="editBankBtn">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+</div>
+
+    <!-- Updated balance display -->
+    <div class="balance-display animate__animated">
+      <div class="balance-label">BALANCE</div>
+      <div class="balance-amount" id="totalBalance">₹0.00</div>
+    </div>
+
+    <div class="card">
+      <div class="form-group">
+        <div class="amount-options">
+          <div class="withdraw-option" onclick="selectAmount(200)">
+            <div class="amount">₹200</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+           <div class="withdraw-option" onclick="selectAmount(500)">
+            <div class="amount">₹500</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+           <div class="withdraw-option" onclick="selectAmount(1000)">
+            <div class="amount">₹1000</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+          <div class="withdraw-option" onclick="selectAmount(1500)">
+            <div class="amount">₹1500</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+          <div class="withdraw-option" onclick="selectAmount(2000)">
+            <div class="amount">₹2000</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+           <div class="withdraw-option" onclick="selectAmount(5000)">
+            <div class="amount">₹5000</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+           <div class="withdraw-option" onclick="selectAmount(10000)">
+            <div class="amount">₹10000</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+           <div class="withdraw-option" onclick="selectAmount(15000)">
+            <div class="amount">₹15000</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+           <div class="withdraw-option" onclick="selectAmount(20000)">
+            <div class="amount">₹20000</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+           <div class="withdraw-option" onclick="selectAmount(50000)">
+            <div class="amount">₹50000</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+           <div class="withdraw-option" onclick="selectAmount(100000)">
+            <div class="amount">₹100000</div>
+            <div class="label">₹10 service fees</div>
+          </div>
+          <div class="withdraw-option" onclick="selectAmount('custom')">
+            <div class="amount"><i class="fas fa-edit"></i></div>
+            <div class="label">Includes 3% tax</div>
+          </div>
+        </div>
+        <input type="number" id="customAmount" placeholder="Enter custom amount" min="200" style="display:none; margin-top:8px;" oninput="updateTaxCalculation()">
+      </div>
+
+      <div class="tax-calculation" id="taxCalculation">
+        <div class="tax-row"><span>Withdrawal Amount:</span><span id="calcAmount">₹0.00</span></div>
+        <div class="tax-row"><span>Service Fees:</span><span id="calcFee">₹0.00</span></div>
+        <div class="tax-row"><span>Tax (3%):</span><span id="calcTax">₹0.00</span></div>
+        <div class="tax-row tax-total"><span>Net Amount:</span><span id="calcNet">₹0.00</span></div>
+      </div>
+    </div>
+     <div class="button-container">
+      <button class="btn btn-primary" onclick="initiateWithdrawal()" id="withdrawBtn">Withdraw</button>
+    </div>
+  </div>
+
+  <!-- NEW: Bank/UPI Details Update Modal Section -->
+  <div class="bank-update-modal" id="bankUpdateModal">
+    <div class="bank-update-container">
+      <div class="bank-update-header">
+        <div class="logo">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrmw250uhAGFPSnWELpvvetMOTTb17bF6s6DUa_lI-EV8XA9mVueO0FTlNG9viGfJkBPf8SZWDXBLnr7basToREnNcTjGkFRQDmc8ecMgiemUJwgE-AsWxHEJWvoh_LMleafDMutUk7kbTAWuU79K10KqrjSTK4emQPX1alwn-Qz_OCW-8HAIuLANJl3U/s16000/1000095879.png" alt="BankPay Logo">
+          Account Update
+        </div>
+        <div class="header-actions">
+          <button class="records-button" id="bankUpdateRecordsBtn" style="display:none;"><i class="fas fa-book"></i></button>
+          <button class="bank-update-back" id="bankUpdateBackBtn"><i class="fas fa-angle-left"></i></button>
+        </div>
+      </div>
+
+      <!-- NEW: Method Selection Tabs in Update Modal -->
+      <div class="method-tabs" id="updateMethodTabs">
+        <button class="method-tab active" data-method="imps">IMPS</button>
+        <button class="method-tab" data-method="upi">UPI</button>
+      </div>
+
+      <div class="balance-display animate__animated">
+        <div class="balance-label">TOTAL BALANCE</div>
+        <div class="balance-amount" id="updateTotalBalance">₹0.00</div>
+      </div>
+
+      <!-- IMPS Update Form -->
+      <div class="bank-update-form1" id="impsUpdateForm">
+        <div class="imps-header1">IMPS</div>
+
+        <div class="bank-row1">
+          <div class="bank-label1">Account No</div>
+          <input type="text" id="updateAccountNumber" placeholder="Enter Account No">
+        </div>
+
+        <div class="bank-row1">
+          <div class="bank-label1">Name</div>
+          <input type="text" id="updateAccountName" placeholder="Enter Ac Holder Name">
+        </div>
+
+        <div class="bank-row1">
+          <div class="bank-label1">IFSC</div>
+          <input type="text" id="updateIfsc" placeholder="Enter IFSC Code">
+        </div>
+      </div>
+
+      <!-- UPI Update Form (hidden by default) -->
+      <div class="bank-update-form1" id="upiUpdateForm" style="display: none;">
+        <div class="imps-header1">UPI</div>
+
+        <div class="bank-row1">
+          <div class="bank-label1">UPI ID</div>
+          <input type="text" id="updateUpiId" placeholder="Enter UPI ID (e.g., user@upi)">
+        </div>
+
+        <div class="bank-row1">
+          <div class="bank-label1">Name</div>
+          <input type="text" id="updateUpiName" placeholder="Enter UPI Holder Name">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="button-container">
+          <button class="btn btn-success" onclick="confirmBankUpdateModal()" id="updateBankBtn" style="margin-top: 10px;">
+            <i class="fas fa-check-circle"></i> Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Records Modal (UPDATED with tab system) -->
+  <div class="records-modal" id="recordsModal">
+    <div class="records-content">
+      <div class="records-header">
+        <div class="records-title">WITHDRAW RECORD</div>
+        <button class="records-close" id="closeRecords"><i class="fas fa-circle-xmark"></i></button>
+      </div>
+      
+      <!-- NEW: Tab system -->
+      <div class="records-tabs">
+        <button class="records-tab active" data-status="pending">processing</button>
+        <button class="records-tab" data-status="processing">Transfering</button>
+        <button class="records-tab" data-status="success">Success</button>
+        <button class="records-tab" data-status="failed">Failed</button>
+      </div>
+      <div class="records-container">
+        <div id="recordsList">
+          <!-- Records will be loaded here based on selected tab -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup (structure kept) -->
+  <div class="popup-container" id="popupContainer">
+    <div class="popup-content">
+      <button class="popup-close" id="popupClose">×</button>
+      <div class="popup-title" id="popupTitle">Confirm Withdrawal</div>
+      <div class="popup-message" id="popupMessage">
+        Review your details before confirming.
+      </div>
+      <div class="popup-buttons">
+        <button class="btn btn-primary" id="popupCancel">Cancel</button>
+        <button class="btn btn-success" id="popupConfirm">Confirm</button>
+        <button class="btn btn-primary" id="popupCloseBtn" style="display:none;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sound Effects -->
+  <audio id="successSound" src="https://audio.jukehost.co.uk/OLGDJHjxIY9cMiUPOYPGkGavKoFDVVwY" preload="auto"></audio>
+  <audio id="errorSound" src="https://audio.jukehost.co.uk/7h9Ng4dbLQkq49TkwVVjBJXAtkzYUXSs" preload="auto"></audio>
+  <audio id="clickSound" src="https://audio.jukehost.co.uk/SOrgXYyuSDba9zvEdeTW8RrOGMrYd9y0" preload="auto"></audio>
+  <audio id="notificationSound" src="https://audio.jukehost.co.uk/esNyil7go7uL10qtRvxEtb8yLwwm7iFC" preload="auto"></audio>
+  <audio id="cashSound" src="https://audio.jukehost.co.uk/n8rlkq38J4IS24A1ajbgMewJx7HeswHz" preload="auto"></audio>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  <script src="withdraw.js"></script>
+</body>
+</html>

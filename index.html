@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="og:locale" content="en_US" >
+    <meta id="mateurl" name="og:url">
+    <meta name="og:type" content="website">
+    <meta name="og:site_name" content="KamaaiKendra">
+    <meta name="og:title" content="Share and get rewards , become a rich man ">
+    <!--  -->
+    <meta id="description" name="og:description" content="1、You can share your own referral link with others
+2、They successfully download game applications from your referral link
+3、If they get rewards and you will get too">
+    <!--  -->
+    <meta id="secureurl" property="og: image:secure_url" content="https://cdn.bh2026.com/proRes/upload_f0916c28a109a1cad6952219b6f69113.jpg">
+    <!--  -->
+    <meta id="imges" property="og:image" content="https://cdn.bh2026.com/proRes/upload_c95541c8c5d36afa7be7444b9256b964.jpg">
+    <title>KamaaiKendra</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js"></script>
+</head>
+<body>
+<!-- NEW: Signup Bonus Modal -->
+<div class="signup-bonus-modal" id="signupBonusModal">
+  <div class="signup-bonus-container">
+    <div class="signup-bonus-icon"></div>
+    <h2 class="signup-bonus-title">Congratulations</h2>
+    <p class="signup-bonus-subtitle">You've received a special signup Bonus!</p>
+    <div class="signup-bonus-amount" id="signupBonusAmountDisplay">₹0.00</div>
+    <button class="signup-bonus-claim-btn" id="claimBonusBtn" onclick="claimSignupBonus()"> Claim </button>
+  </div>
+</div>
+
+<button class="support-fab" id="supportFab"></button>
+<script>
+const fab = document.getElementById('supportFab');
+let isDragging = true;
+let isTouch = true;
+let dragStartX, dragStartY, fabStartX, fabStartY;
+
+// Mouse events
+fab.addEventListener('mousedown', startDrag);
+document.addEventListener('mousemove', drag);
+document.addEventListener('mouseup', stopDrag);
+
+// Touch events for mobile
+fab.addEventListener('touchstart', startDragTouch);
+document.addEventListener('touchmove', dragTouch);
+document.addEventListener('touchend', stopDragTouch);
+
+function startDrag(e) {
+    isDragging = true;
+    isTouch = true;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    const rect = fab.getBoundingClientRect();
+    fabStartX = rect.left;
+    fabStartY = rect.top;
+    
+    // Small delay to differentiate between click and drag
+    setTimeout(() => {
+        if (!isDragging) {
+            isDragging = true;
+        }
+    }, 50);
+    
+    e.preventDefault();
+}
+
+function startDragTouch(e) {
+    isDragging = false;
+    isTouch = true;
+    dragStartX = e.touches[0].clientX;
+    dragStartY = e.touches[0].clientY;
+    const rect = fab.getBoundingClientRect();
+    fabStartX = rect.left;
+    fabStartY = rect.top;
+    
+    // Small delay to differentiate between click and drag
+    setTimeout(() => {
+        if (!isDragging) {
+            isDragging = true;
+        }
+    }, 50);
+    
+    e.preventDefault();
+}
+
+function drag(e) {
+    if (!isDragging) return;
+    
+    const deltaX = e.clientX - dragStartX;
+    const deltaY = e.clientY - dragStartY;
+    
+    // Only start actual dragging if movement exceeds threshold (to distinguish from click)
+    if (Math.abs(deltaX) > 5 || Math.abs(deltaY) > 5) {
+        updatePosition(deltaX, deltaY);
+    }
+    e.preventDefault();
+}
+
+function dragTouch(e) {
+    if (!isDragging) return;
+    
+    const deltaX = e.touches[0].clientX - dragStartX;
+    const deltaY = e.touches[0].clientY - dragStartY;
+    
+    // Only start actual dragging if movement exceeds threshold
+    if (Math.abs(deltaX) > 5 || Math.abs(deltaY) > 5) {
+        updatePosition(deltaX, deltaY);
+        e.preventDefault();
+    }
+}
+
+function updatePosition(deltaX, deltaY) {
+    let newX = fabStartX + deltaX;
+    let newY = fabStartY + deltaY;
+    
+    // Constrain to viewport
+    const fabWidth = fab.offsetWidth;
+    const fabHeight = fab.offsetHeight;
+    const maxX = window.innerWidth - fabWidth;
+    const maxY = window.innerHeight - fabHeight;
+    
+    newX = Math.max(0, Math.min(newX, maxX));
+    newY = Math.max(0, Math.min(newY, maxY));
+    
+    fab.style.left = newX + 'px';
+    fab.style.top = newY + 'px';
+    fab.style.right = 'auto';
+    fab.style.bottom = 'auto';
+}
+
+function stopDrag(e) {
+    if (isDragging && !isTouch) {
+        isDragging = false;
+    }
+}
+
+function stopDragTouch(e) {
+    if (isDragging && isTouch) {
+        isDragging = false;
+        
+        // Check if it was a tap (not a drag)
+        const touch = e.changedTouches[0];
+        const deltaX = Math.abs(touch.clientX - dragStartX);
+        const deltaY = Math.abs(touch.clientY - dragStartY);
+        
+        // If movement was very small, treat it as a click
+        if (deltaX < 10 && deltaY < 10) {
+            handleClick();
+        }
+    }
+}
+
+function handleClick() {
+    window.location.href = 'chat.html';
+}
+
+// Click handler for mouse
+fab.addEventListener('click', (e) => {
+    // Only handle click if not dragging and not on touch device
+    if (!isDragging && !isTouch) {
+        handleClick();
+    }
+});
+
+// Prevent default touch behavior
+fab.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+}, { passive: false });
+</script>
+  <script>
+    // Create loading screen elements
+    const loadingScreenHTML = `
+    <div class="loading-screen">
+      <div class="logo-area">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEYNZ5qyBsSYJye4WMUQENdMA3y6zqFMsGYuy5ZCBeWOenKWHoQ7Ld_ofANDo6XUsAwO9CVMnqhQFhaGZSo9AR8wJg1exYEZlhiRXL4B4vVD54yh9d05MESFvyMUSTnCv-hm-VZX7fzZVqpmJohF_yvy7JfNjbwDZkn5uln_XY_c5Fpyc6RfBNShpCdFY/s16000/1000095879.png" alt="Game Logo"/>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar">0%</div>
+      </div>
+      <div class="bottom-text" id="loadingText">Loading...</div>
+      <div class="footer">©KIMI WIN CORPORATION ALL RIGHTS RESERVED.</div>
+    </div>
+    `;
+
+    // Add loading screen to the body
+    document.body.insertAdjacentHTML('afterbegin', loadingScreenHTML);
+
+    // Apply the same styles
+    const loadingStyles = document.createElement('style');
+    loadingStyles.textContent = `
+      /* Loading screen styles */
+      .loading-screen {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          180deg,
+          #5539CC 50%,
+          #FDBD01 100%
+        );
+        background-size: 100% 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: 60px 20px 30px;
+        box-sizing: border-box;
+        z-index: 9999;
+        text-shadow:0 1px 1px rgba(0,0,0,0.99);
+      }
+
+      .logo-area {
+        text-align: center;
+        color: yellow;
+      }
+
+      .logo-area img {
+        max-height: 220px;
+        max-width: 220px;
+        min-height:220px;
+        background-color: transparent;
+        border-radius: 50%;
+        filter: drop-shadow(0 0 5px rgba(222,0,555,0.5)) 
+              drop-shadow(0 0 1000px rgba(155, 5, 548, 0.69));
+        transition: transform 0.01s ease-out;
+        pointer-events: auto;
+      }
+
+      .logo-subtitle {
+        color: #bfff80;
+        margin-top: 10px;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .progress-container {
+        height:25px;
+        width: 90%;
+        background-color: #222;
+        border-radius: 30px;
+        overflow: hidden;
+        position: fixed;
+        bottom:10%;
+        border:1px solid #fdbd01;
+        border-bottom: 2px solid #fdbd01;
+        border-top: 2px solid #fdbd01;
+        pointer-events: auto;
+      }
+
+      .progress-bar {
+        position: relative;
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          #00ff3b 0%,
+          #00cc2e 25%,
+          #00b82a 50%,
+          #00cc2e 75%,
+          #00ff3b 100%
+        );
+        border-radius: 30px;
+        transition: width 0s ease;
+        box-shadow: inset 0 0 4px 2px rgba(255, 255, 255, 0.1);
+        transition: width 0.2s ease;
+        display: flex;
+        align-items: center;
+        padding-left: 10px;
+        color: white;
+        font-weight: 900;
+        font-size: 12px;
+        font-family:UI;
+      }
+
+      .coin-icon {
+        position: absolute;
+        height: 40px;
+      }
+
+      .bottom-text {
+        position:fixed;
+        bottom:5%;
+        color:black;
+        font-size: 11px;
+        font-weight:900;
+        font-family:UI;
+        text-shadow:none;
+      }
+
+      .footer {
+        font-size: 10px;
+        color: white;
+        font-weight: 900;
+        transition: text-shadow 0.3s ease-out;
+        font-family:UI;
+        position:fixed;
+        bottom:2%;
+      }
+
+      .footer:hover {
+        text-shadow: 
+          0 0 10px green,
+          0 0 20px limegreen,
+          0 0 30px lime;
+      }
+
+      /* Responsive styles */
+      @media (min-width: 600px) {
+        .logo-area img {
+          height: 350px;
+          width: 350px;
+        }
+        
+        .progress-container {
+          width: 70%;
+          margin-top: 50%;
+        }
+        
+        .logo-subtitle,
+        .bottom-text,
+        .footer {
+          font-size: 16px;
+        }
+        
+        .progress-bar {
+          height: 25px;
+          font-size: 16px;
+        }
+        
+        .coin-icon {
+          height: 45px;
+        }
+      }
+
+      @media (min-width: 900px) {
+        .loading-screen {
+          padding: 80px 40px 40px;
+        }
+        
+        .logo-area img {
+          height: 400px;
+          width: 400px;
+        }
+        
+        .progress-container {
+          width: 60%;
+          margin-top: 30%;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .loading-screen {
+          padding: 100px 60px 60px;
+          max-width: 1200px;
+          margin: 0 auto;
+          left: 0;
+          right: 0;
+        }
+        
+        .logo-area img {
+          height: 450px;
+          width: 450px;
+        }
+        
+        .progress-container {
+          width: 50%;
+          margin-top: 20%;
+        }
+        
+        .logo-subtitle,
+        .bottom-text,
+        .footer {
+          font-size: 18px;
+        }
+        
+        .progress-bar {
+          height: 30px;
+          font-size: 18px;
+        }
+        
+        .coin-icon {
+          height: 50px;
+        }
+      }
+
+      @media (min-width: 1600px) {
+        .logo-area img {
+          height: 500px;
+          width: 500px;
+        }
+        
+        .progress-container {
+          width: 40%;
+        }
+      }
+
+      @media (max-height: 600px) and (orientation: landscape) {
+        .loading-screen {
+          padding: 20px;
+          flex-direction: row;
+          justify-content: space-around;
+          align-items: center;
+        }
+        
+        .logo-area {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          width: 50%;
+        }
+        
+        .logo-area img {
+          height: 200px;
+          width: 200px;
+        }
+        
+        .progress-container {
+          width: 40%;
+          margin-top: 0;
+          margin-left: 20px;
+        }
+        
+        .logo-subtitle {
+          margin-top: 5px;
+          font-size: 12px;
+        }
+        
+        .bottom-text {
+          position: absolute;
+          bottom: 10px;
+          right: 20px;
+          margin-top: 0;
+          font-size: 12px;
+        }
+        
+        .footer {
+          position: absolute;
+          bottom: 10px;
+          left: 20px;
+          font-size: 12px;
+        }
+      }
+
+      @media (min-width: 900px) and (orientation: landscape) and (max-height: 600px) {
+        .logo-area img {
+          height: 250px;
+          width: 250px;
+        }
+        
+        .progress-container {
+          width: 35%;
+        }
+        
+        .logo-subtitle,
+        .bottom-text,
+        .footer {
+          font-size: 14px;
+        }
+        
+        .progress-bar {
+          height: 25px;
+          font-size: 14px;
+        }
+        
+        .coin-icon {
+          height: 40px;
+        }
+      }
+
+      @media (max-height: 400px) and (orientation: landscape) {
+        .logo-area img {
+          height: 150px;
+          width: 150px;
+        }
+        
+        .progress-container {
+          width: 45%;
+        }
+        
+        .progress-bar {
+          height: 18px;
+          font-size: 10px;
+        }
+        
+        .coin-icon {
+          height: 30px;
+        }
+        
+        .logo-subtitle,
+        .bottom-text,
+        .footer {
+          font-size: 10px;
+        }
+      }
+    `;
+    document.head.appendChild(loadingStyles);
+
+    // Loading animation logic
+    const progressBar = document.getElementById('progressBar');
+    const loadingText = document.getElementById('loadingText');
+    const minDuration = 1000; // 1 seconds
+    const maxDuration = 3000; // 3 seconds
+    const duration = Math.random() * (maxDuration - minDuration) + minDuration;
+    const interval = 100;
+    const steps = duration / interval;
+    let progress = 0;
+    let count = 0;
+
+    const messages = [
+      "Safe, secure & easy payment methods",
+      "Instant and unlimited withdrawals",
+      "Best value and top Rewards",
+      "Timely Returns, Top Investors",
+      "24/7 customer Service Support",
+      "India's #1 Trusted Investment platform",
+      "Fair and Responsible Investment app",
+      "#1 Trusted and Easy to use Earning app"
+    ];
+
+    // NEW: Add a flag to track if loading is complete
+    let loadingComplete = false;
+    
+    // NEW: Improved function to check and redirect signed-in users
+    function checkAndRedirectSignedInUser() {
+      if (!loadingComplete) return;
+      
+      const user = auth.currentUser;
+      console.log("Checking signed in user:", user ? "User found" : "No user");
+      
+      if (user) {
+        // For email/password users, check if email is verified
+        if (user.providerData[0].providerId === 'password') {
+          if (user.emailVerified) {
+            console.log("User is signed in and verified, checking signup bonus status");
+            
+            // Check if user has already received signup bonus
+            database.ref('appusers/' + user.uid + '/hasReceivedSignupBonus').once('value')
+              .then(snapshot => {
+                const hasReceivedSignupBonus = snapshot.exists() ? snapshot.val() : false;
+                
+                if (hasReceivedSignupBonus) {
+                  // User has claimed bonus, redirect to home immediately
+                  console.log("User has claimed signup bonus, redirecting to home");
+                  saveToLocalStorage(user, user.providerData[0].providerId);
+                  setTimeout(() => {
+                    window.location.href = REDIRECT_URL;
+                  }, 100);
+                } else {
+                  // User hasn't claimed bonus, check for pending bonus
+                  console.log("User hasn't claimed signup bonus, checking for pending bonus");
+                  database.ref('appusers/' + user.uid + '/pendingSignupBonusAmount').once('value')
+                    .then(bonusSnapshot => {
+                      if (bonusSnapshot.exists() && !hasShownSignupBonusModal) {
+                        pendingSignupBonusAmount = bonusSnapshot.val();
+                        console.log("Found pending bonus:", pendingSignupBonusAmount);
+                        showSignupBonusModal(pendingSignupBonusAmount);
+                      } else {
+                        // No pending bonus, redirect to home
+                        console.log("No pending bonus, redirecting to home");
+                        saveToLocalStorage(user, user.providerData[0].providerId);
+                        setTimeout(() => {
+                          window.location.href = REDIRECT_URL;
+                        }, 100);
+                      }
+                    });
+                }
+              });
+          } else {
+            console.log("User not verified, showing verification modal");
+            unverifiedUser = user;
+            showVerificationModal(user.email);
+          }
+        } else {
+          // For other providers (Google, anonymous), redirect immediately
+          console.log("User is signed in (non-email), redirecting to home page");
+          saveToLocalStorage(user, user.providerData[0].providerId);
+          setTimeout(() => {
+            window.location.href = REDIRECT_URL;
+          }, 100);
+        }
+      }
+    }
+
+    const intervalId = setInterval(() => {
+      count++;
+      progress = Math.min((count / steps) * 100, 100);
+      progressBar.style.width = progress + '%';
+      progressBar.innerText = Math.floor(progress) + '%';
+
+      if (progress >= 100) {
+        clearInterval(intervalId);
+        loadingComplete = true;
+        document.querySelector('.loading-screen').style.display = 'none';
+        
+        // Check if user is already signed in and redirect
+        checkAndRedirectSignedInUser();
+      } else if (count % 10 === 0) {
+        const msgIndex = Math.floor(Math.random() * messages.length);
+        loadingText.textContent = messages[msgIndex];
+      }
+    }, interval);
+
+    // Remove loading screen when page is fully loaded
+    window.addEventListener('load', function() {
+      if (progress > 100) {
+        setTimeout(() => {
+          document.querySelector('.loading-screen').style.display = 'none';
+          clearInterval(intervalId);
+          loadingComplete = true;
+          
+          // Check if user is already signed in and redirect
+          checkAndRedirectSignedInUser();
+        }, minDuration - (Date.now() - startTime));
+      }
+    });
+
+    const startTime = Date.now();
+  </script>
+
+  <div class="auth-container">
+    <div class="auth-header">
+      <div class="auth-logo"></div>
+      <h1 id="pageTitle">Welcome Back!</h1>
+      <p id="pageSubtitle" style="color: black;">Please Sign in to access your account</p>
+    </div>
+
+    <div class="auth-body">
+      <!-- Default Auth Tabs -->
+      <div class="auth-tabs" id="authTabs">
+        <div class="auth-tab active" onclick="showTab('login')">Sign In</div>
+        <div class="auth-tab" onclick="showTab('signup')">Sign Up</div>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login" class="auth-form active">
+        <div class="spinner" id="loginSpinner"></div>
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <i class="fas fa-envelope form-icon"></i>
+          <input type="email" id="loginEmail" class="form-control" placeholder="Enter your Gmail address">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <i class="fas fa-lock form-icon"></i>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password">
+          <a href="#" onclick="showPasswordReset()" style="display: block; text-align: right; font-size: 10px; font-family:fantasy; margin-top: 5px; color:white;">Forgot password?</a>
+        </div>
+        
+        <button class="btn btn-primary" onclick="signIn()">Sign In</button>
+        
+        <div class="auth-footer">
+          Don't have an account? <a href="#" onclick="showTab('signup')">Sign up</a>
+        </div>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signup" class="auth-form">
+        <div class="spinner" id="signupSpinner"></div>
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <i class="fas fa-envelope form-icon"></i>
+          <input type="email" id="signupEmail" class="form-control" placeholder="Enter your Gmail address">
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Password</label>
+          <i class="fas fa-lock form-icon"></i>
+          <input type="password" id="signupPassword" class="form-control" placeholder="Create a password (min 6 characters)" oninput="checkPasswordStrength()">
+        </div>
+        
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <i class="fas fa-lock form-icon"></i>
+          <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password">
+          <div class="password-strength">
+            <div class="password-strength-fill" id="passwordStrength"></div>
+          </div>
+          <div id="passwordRules" style="font-size: 9px; font-family:fantasy; color: var(--gray); margin-top: 5px;">
+            <i class="fas fa-info-circle"></i> Password must be atleast 6 characters
+          </div>
+        </div>
+        
+        <!-- Referral Code Input Field -->
+        <div class="form-group">
+          <label for="signupReferralCode">Referral Code (Optional)</label>
+          <i class="fas fa-user-plus form-icon"></i>
+          <input type="text" id="signupReferralCode" class="form-control" placeholder="Enter referral code if any (optional)" maxlength="10">
+          <div style="font-size: 9px; font-family:fantasy; color: rgba(255,255,255,0.7); margin-top: 5px;">
+            <i class="fas fa-info-circle"></i> Enter a referral code to get ₹15 bonus (optional)
+          </div>
+        </div>
+        
+        <button class="btn btn-primary" onclick="signUp()">Create Account</button>
+        
+        <div class="auth-footer">
+          Already have an account? <a href="#" onclick="showTab('login')">Sign in</a>
+        </div>
+      </div>
+
+      <!-- Verification Success -->
+      <div id="verificationSuccess" style="display: none; text-align: center; padding: 30px;">
+        <div style="width: 100px; height: 100px; background: #4CAF50; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px;">
+          <i class="fas fa-check" style="font-size: 40px; color: white;"></i>
+        </div>
+        <h2 style="color: #005530; margin-bottom: 10px;">Email Verified!</h2>
+        <p style="color: #005530; margin-bottom: 20px;">Your email has been successfully verified. You can now access your account.</p>
+        <button class="btn btn-primary" onclick="showDefaultAuth()">
+          <i class="fas fa-sign-in-alt"></i> Continue to Login
+        </button>
+      </div>
+    </div>
+
+    <div id="userInfo">
+      <div class="user-avatar">
+        <i class="fas fa-user"></i>
+      </div>
+      <p class="user-email">Logged in as: <span id="userEmail"></span></p>
+    </div>
+  </div>
+
+  <!-- Verification Modal with Close Button -->
+  <div class="verification-modal" id="verificationModal">
+    <div class="verification-container">
+      <!-- NEW: Close Button -->
+      <button class="modal-close-btn" onclick="closeVerificationModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="verification-icon"></div>
+      <h2 class="verification-title">Verify Your Email</h2>
+      <p class="verification-message" id="verificationMessage">
+        A verification link has been sent to your email address. Please check your inbox or spam folder and click the link to verify your account before proceeding.
+      </p>
+      <div class="verification-buttons">
+        <button class="verification-button verification-primary" onclick="resendVerificationEmail()">Resend</button>
+        <button class="verification-button verification-secondary" onclick="checkEmailVerification()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-message">Success message</span>
+  </div>
+</body>
+</html>

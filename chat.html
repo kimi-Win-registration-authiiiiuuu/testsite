@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kimi Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<link rel="stylesheet" href="chat.css">
+</head>
+
+<body>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal-overlay confirm-modal" id="confirmModal">
+  <div class="modal-content">
+    <div class="confirm-icon">
+      <i class="fas fa-exclamation-triangle"></i>
+    </div>
+    <h3 class="confirm-title" id="confirmTitle">Confirm Action</h3>
+    <p class="confirm-message" id="confirmMessage">Are you sure you want to proceed?</p>
+    <div class="confirm-actions">
+      <button class="confirm-btn cancel" id="confirmCancelBtn">Cancel</button>
+      <button class="confirm-btn confirm" id="confirmOkBtn">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- FULL SCREEN IMAGE MODAL -->
+<div class="fullscreen-modal" id="fullscreenModal">
+  <img src="" alt="Full screen" class="fullscreen-image" id="fullscreenImage">
+  <button class="close-fullscreen" id="closeFullscreen">
+    <i class="fas fa-times"></i>
+  </button>
+</div>
+
+<!-- MESSAGE POPUP -->
+<div class="message-popup" id="messagePopup">
+  <i class="popup-icon" id="popupIcon"></i>
+  <div class="popup-content">
+    <div class="popup-title" id="popupTitle"></div>
+    <div class="popup-message" id="popupMessage"></div>
+  </div>
+</div>
+
+<!-- MODAL FORM -->
+<div class="modal-overlay active" id="formModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">Welcome to Kimi Support</h2>
+      <p class="modal-subtitle">Fill in the pre-query form</p>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Registered Email Address</label>
+      <input type="email" class="form-input" id="emailInput" placeholder="Enter your email address" required>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Select Concern Type</label>
+      <div class="concern-options">
+        <label class="concern-option">
+          <input type="radio" name="concern" value="Deposit">
+          Deposit
+        </label>
+        <label class="concern-option">
+          <input type="radio" name="concern" value="Withdrawal">
+          Withdrawal
+        </label>
+        <label class="concern-option">
+          <input type="radio" name="concern" value="Investments">
+          Investments
+        </label>
+        <label class="concern-option">
+          <input type="radio" name="concern" value="Tournaments">
+          Tournaments
+        </label>
+        <label class="concern-option">
+          <input type="radio" name="concern" value="signup/in">
+          Signup/in
+        </label>
+        <label class="concern-option">
+          <input type="radio" name="concern" value="Other">
+          Other
+        </label>
+      </div>
+    </div>
+    
+    <button class="submit-btn" id="startChatBtn">
+      <span id="btnText">Start Chat</span>
+      <span class="loading hidden" id="btnLoading"></span>
+    </button>
+    
+    <p style="text-align: center; margin-top: 16px; font-size: 13px; color: var(--text-light);">
+      By continuing, you agree to our Terms of Service and Privacy Policy
+    </p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app-container hidden" id="appContainer">
+  <!-- HEADER -->
+  <div class="header">
+    <button class="back-btn" id="backBtn">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifffG-8z1R1pNtzLOttJfZyZvbHwT54Gi_pb8aufQ0x3yGjsC9NJZGH3tu3_JDWDLEv_YqfvN6NzpoDXbCydlebRwV2p8c7glfG-8lgOL-QvQVzcr3URGygbSfUArhIA1NSxXebwDTNgouCLphxd-kn2hrnW8V3Lav2lA3xMvlShxcPq9iqwNbfSLPMxs/s16000/1000110664.gif" class="logo" alt="☺️">
+    <span class="app-name">Kimi Support</span>
+    <div class="header-actions">
+      <button class="icon-btn refresh" id="refreshBtn" title="Refresh"></button>
+      <button class="icon-btn info" id="infoBtn" title="Info"></button>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="announce">
+    <i class="fas fa-volume-up"></i>
+    <b>Dear User Welcome To Kimi Community!!</b>
+  </div>
+
+  <!-- CHAT CONTAINER -->
+  <div class="chat-container">
+    <div class="chat" id="chatContainer"></div>
+    
+    <!-- IMAGE PREVIEW -->
+    <div class="image-preview-container" id="imagePreviewContainer">
+      <div class="image-preview hidden" id="imagePreview">
+        <img src="" alt="Preview" class="preview-image" id="previewImage">
+        <button class="delete-preview" id="deletePreview">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- INPUT AREA CONTAINER -->
+    <div class="input-area-container" id="inputAreaContainer">
+      <div class="input-wrapper">
+        <input type="text" class="message-input" id="messageInput" placeholder="Describe Your Issue...">
+      </div>
+      <button class="action-btn addphoto" id="uploadImageBtn"></button>
+      <input type="file" class="file-input" id="imageInput" accept="image/*">
+      
+      <button class="action-btn primarysent" id="sendBtn"></button>
+    </div>
+  </div>
+</div>
+<script src="chat.js"></script>
+</body>
+</html>

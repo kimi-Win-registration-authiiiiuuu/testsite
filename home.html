@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamaai kendra Investments And Lending Partners</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="home.css">
+     <!-- Firebase SDK v8 -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="home.js"></script>
+</head>
+<body>
+<!-- New Top Bar -->
+<div class="top-bar">
+    <div class="profile-section">
+        <button class="profile-button" id="profileButton"></button>
+    </div>
+    <div class="balance-section">
+        <div class="balance-display">
+            <!-- Coin icon on left inside balance display -->
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgeZQoKjM5USxhnGVsDfNKDaa4izjCIdzl0ClY7rl5fGVazetm9nFPFSO7rI6vzjPT9B8fnWf7cCfcItWHPEwLr0dtdA-O-f_JIH9UXdnruxbA0xDsLRC8ipXvI6e1aDTpnLDrLlo6jFlyisf3kJnhepyzWzSYGZr1Lf4LDML5jSt-BvU62_TTFQhYC5fA/s16000/1000115181.png" alt="" class="coin-icon" onclick="window.location.href='deposit.html'">
+            
+            <!-- Balance amount in middle -->
+            <div class="balance-amount" id="balance">0.00</div>
+            
+            <!-- Page 6 button on right inside balance display -->
+            <button class="page6-button" onclick="window.location.href='withdraw.html'">Withdraw</button>
+        </div>
+    </div>
+</div>
+    
+    <div class="container">
+        
+        <!-- Home Section -->
+        <div id="home" class="section active">
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="action-btn" onclick="window.location.href='deposit.html'">
+                    <i class="fas fa-wallet action-icon"></i>
+                    <span class="action-text">Deposit</span>
+                </button>
+                <button class="action-btn" onclick="showSection('history')">
+                    <i class="fas fa-book action-icon"></i>
+                    <span class="action-text">Records</span>
+                </button>
+                <button class="action-btn" onclick="showSection('redeem')">
+                    <i class="fas fa-gift action-icon"></i>
+                    <span class="action-text">Redeem</span>
+                </button>
+                <button class="action-btn" onclick="window.location.href='more.html'">
+                    <i class="fas fa-coins action-icon"></i>
+                    <span class="action-text">More</span>
+                </button>
+                <button class="action-btn" onclick="window.location.href='games.html'">
+                    <i class="fas fa-gamepad action-icon"></i>
+                    <span class="action-text">Games</span>
+                </button>
+                <button class="action-btn2" onclick="window.location.href='tournaments.html'">
+                    <i class="fas fa-dice action-icon"></i>
+                    <span class="action-text">Tournaments</span>
+                </button>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-bar">
+                    <div class="search-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <input type="text" class="search-input" id="planSearchInput" placeholder="Search for plans here...">
+                    <button class="search-button" id="searchButton">Search</button>
+                </div>
+            </div>
+            
+            <!-- Investment Plans -->
+            <div class="plans-container" id="plansContainer">
+                <!-- Plans will be dynamically loaded from Firebase -->
+            </div>
+        </div>
+        
+        <!-- History Section -->
+        <div id="history" class="section">
+            <h2 class="section-title">RECORDS TRANSACTIONS & HISTORY</h2>
+            <div id="historyEntries">
+                <!-- Transaction items will be added here dynamically -->
+            </div>
+        </div>
+        
+        <!-- Mails Section -->
+        <div id="mails" class="section">
+            <h2 class="section-title">MAILS ALERTS & NOTICES</h2>
+            <div class="mail-actions">
+                <!-- Mark All Read button removed -->
+            </div>
+            <div class="mails-page">
+                <div class="notification-container">
+                    <div id="notificationsList">
+                        <div class="empty-notifications loading">
+                            <i class="fas fa-bell-slash"></i>
+                            <p>Loading notifications...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Redeem Section -->
+        <div id="redeem" class="section">
+            <h2 class="section-title">REDEEM GIFTS & CODES</h2>
+            <div class="redeem-card">
+                <div class="redeem-title">Enter Your Gift Code</div>
+                <div class="form-group">
+                    <input type="text" class="form-input" id="redeemCode" placeholder="Please Enter The Code Here....">
+                </div>
+                
+                <button class="invest-btn" onclick="redeemCode()">Redeem Now</button>
+            </div>
+<!-- Main Section -->
+<div class="deposit-feedback-section">
+
+  <!-- Deposit Feedback Section -->
+  <div class="feedback-card" onclick="window.location.href='https://t.me/kamaaikendra777i'">
+    <div class="feedback-icon1" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Telegram_2019_Logo.svg/330px-Telegram_2019_Logo.svg.png');"></div>
+    <div class="feedback-text">Official Telegram Channel</div>
+    <div class="feedback-arrow"><i class="fas fa-angle-right"></i></div>
+  </div>
+
+  <!-- Online Customer Service Section -->
+  <div class="feedback-card" onclick="window.location.href='chat.html'">
+    <div class="feedback-icon" style="background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcLCD3aI9TJHWvMYo_FO-C9IhuuEmPI5-AQeTn8n7ScwC3tmfrDpWzu9CosgbLjiNuh-E-r3vyi9CWi9Emcra77H3eRMkgFwNrzPMU4RxmXJWsMRhmFhjn7ZOQRhzcqY78IBH1Ruw8to6H3Le7Sjr8eDhiQbp4-9pDyhHsxqgekgIAMGVZe7iqLZZ2AVA/s16000/1000110907.png');"></div>
+    <div class="feedback-text">Online Customer Service</div>
+    <div class="feedback-arrow"><i class="fas fa-angle-right"></i></div>
+  </div>
+
+  <!-- Warning and Info Section -->
+  <div class="warning-box">
+    <ul>
+      <li>1. Daily Gift Codes of upto ₹5000 distributed In telegram Channel.</li>
+      <li>2. One Gift Code Can only be redeemed once By an User.</li>
+      <li>3. Daily Gift Codes are expired within 24 hours of generation.</li>
+      <li>4. Same Gift codes can be of Different amounts For different Users</li>
+      <li>5. Any Problems With Redeem kindly email us at <a href="mailto:kimiapi92@gmail.com" style="color:#fdbd01; font-weight:600;">kimiapi92@gmail.com.</a></li>
+    </ul>
+  </div>
+
+</div>
+        </div>
+        
+        <!-- Promotion Section -->
+        <div id="promotion" class="section">
+            <div class="promotion-section">
+                <!-- Floating Action Buttons - EXACTLY LIKE PROMOTION PAGE -->
+                <div class="share-btn-promo" id="shareBtnPromo">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+
+                <div class="info-button-container-promo">
+                  <button class="info-button-promo" id="infoButtonPromo">
+                    <i class="fas fa-info-circle"></i>
+                  </button>
+                </div>
+
+                <!-- Info Modal - Hidden by default -->
+                <div class="info-modal" id="infoModalPromo">
+                  <div class="modal-content cyber-border3">
+                    
+                    <h2 style="text-align: center; margin-bottom: 15px; color: #00d4ff; font-weight:600; font-size: 16px;">
+                      <i class="fas fa-coins"></i> About Making Money
+                    </h2>
+                    
+                    <div class="modal-body" style="max-height: 70vh; overflow-y: auto; padding:3px;">
+                      <div class="info-section" style="margin-bottom: 15px; background: rgba(0, 212, 255, 0.1); padding: 10px; border-radius: 8px;">
+                        <h3 style="color: #00d4ff; margin-bottom: 8px; font-size: 12px;">
+                          <i class="fas fa-gift"></i> How It Works
+                        </h3>
+                        <p style="font-size: 10px;">Earn money by inviting friends to join KAMAAIKENDRA. For every successful referral, You will get 5 rupees cash Rewards on every referral + extra 5% lifetime commission everytime your friends Withdraws Cash.</p>
+                      </div>
+                      
+                      <div class="info-section" style="margin-bottom: 15px; background: rgba(0, 212, 255, 0.15); padding: 10px; border-radius: 8px;">
+                        <h3 style="color: #00ff9d; margin-bottom: 8px; font-size: 12px;">
+                          <i class="fas fa-list-ol"></i> Step-by-Step Process
+                        </h3>
+                        <ol style="padding-left: 20px; font-size:9px;">
+                          <li>Share your unique referral code/link with friends.</li>
+                          <li>Your friend successfully signups using your code.</li>
+                          <li>You will get ₹5 cash instantly for evey referrals.</li>
+                          <li>you will also recieve 5% rebate on your friend withdraws.</li>
+                          <li>You can Withdraw your earnings anytime you want.</li>
+                        </ol>
+                      </div>
+                      
+                      <div class="info-section" style="margin-bottom: 15px; background: rgba(0, 212, 255, 0.2); padding: 10px; border-radius: 8px;">
+                        <h3 style="color: #00ff9d; margin-bottom: 8px; font-size: 12px;">
+                          <i class="fas fa-share-alt"></i> Sharing Methods
+                        </h3>
+                        <p style="font-size: 11px;">You can share your referral link through:</p>
+                        <ul style="padding-left: 20px; font-size:9px;">
+                          <li>WhatsApp, Telegram, or other social media apps</li>
+                          <li>Social media (Facebook, Instagram, Twitter)</li>
+                          <li>Email or direct messages</li>
+                          <li>Word of mouth (just share your code)</li>
+                        </ul>
+                      </div>
+                      
+                      <div class="info-section" style="margin-bottom: 15px; background: rgba(0, 212, 255, 0.25); padding: 10px; border-radius: 8px;">
+                        <h3 style="color: #00ff9d; margin-bottom: 8px; font-size: 12px;">
+                          <i class="fas fa-question-circle"></i> Need More Help?
+                        </h3>
+                        <p style="font-size: 11px;">If you have any questions or need assistance:</p>
+                        <ul style="padding-left: 20px; list-style-type: none;">
+                          <li style="margin-bottom: 5px;font-size:10px;">
+                            <a href="" style="color: white; text-decoration: none; display: block; padding: 5px 0; transition: all 0.3s ease;">
+                              <i class="fas fa-envelope" style="margin-right: 8px;"></i> Email us at: kimiapi92@gmail.com
+                            </a>
+                          </li>
+                          <li style="margin-bottom: 5px;font-size:10px;">
+                            <a href="chat.html" style="color: white; text-decoration: none; display: block; padding: 5px 0; transition: all 0.3s ease;">
+                              <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> chat with us: click here to chat👈
+                            </a>
+                          </li>
+                          <li>
+                            <a href="chat.html" style="color: white; font-size:10px; text-decoration: none; display: block; padding: 5px 0; transition: all 0.3s ease;">
+                              <i class="fas fa-question" style="margin-right: 8px;font-size:10px;"></i> Check our FAQ section in the app👈
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                      
+                      <div class="info-section" style="background: rgba(0, 212, 255, 0.3); padding: 10px; border-radius: 8px;">
+                        <h3 style="color: #00ff9d; margin-bottom: 8px; font-size: 12px;">
+                          <i class="fas fa-lightbulb"></i> Tips for Success
+                        </h3>
+                        <ul style="padding-left: 15px; font-size:9px;">
+                          <li>Share with friends who would benefit from the app</li>
+                          <li>Post on social media groups related to earning money</li>
+                          <li>Explain the benefits clearly when sharing</li>
+                          <li>Follow up with friends who haven't signed up yet</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                   <span class="close-button" id="closeModalPromo" style="float:center; font-size: 14px; cursor: pointer; background:transparent; color:#6698FF; border:1px solid #00a3cc;border-radius:6px; width: 50%; height: 24px; display: flex; align-items:center; justify-content:center; justify-self: center;">close</span>
+                </div>
+
+                <!-- Share Modal -->
+                <div class="share-modal" id="shareModalPromo">
+                    <div class="share-container cyber-border2">
+                        <span class="share-close" id="shareClosePromo"></span>
+                        <h4 style="color: white; margin-bottom: 15px; font-size: 12px;">Share Your Referral Link</h4>
+                        <div class="share-options">
+                            <div class="share-option cyber-border3" onclick="shareOnPlatformPromo('whatsapp')">
+                                <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                                <div>WhatsApp</div>
+                            </div>
+                            <div class="share-option cyber-border3" onclick="shareOnPlatformPromo('facebook')">
+                                <i class="fab fa-facebook" style="color: #1877F2;"></i>
+                                <div>Facebook</div>
+                            </div>
+                            <div class="share-option cyber-border3" onclick="shareOnPlatformPromo('twitter')">
+                                <i class="fab fa-twitter" style="color: #1DA1F2;"></i>
+                                <div>Twitter</div>
+                            </div>
+                            <div class="share-option cyber-border3" onclick="shareOnPlatformPromo('instagram')">
+                                <i class="fab fa-instagram" style="color: #E4405F;"></i>
+                                <div>Instagram</div>
+                            </div>
+                            <div class="share-option cyber-border3" onclick="shareOnPlatformPromo('telegram')">
+                                <i class="fab fa-telegram" style="color: #0088CC;"></i>
+                                <div>Telegram</div>
+                            </div>
+                            <div class="share-option cyber-border3" onclick="shareOnPlatformPromo('email')">
+                                <i class="fas fa-envelope" style="color: #EA4335;"></i>
+                                <div>Email</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container py-3">
+                    <!-- Balance Card -->
+                    <div class="card balance-card mb-3 cyber-border">
+                        <div class="card-body text-center">
+                            <div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-3">
+                                <div>
+                                    <div class="balance-label cyber-border3"> <i class="fas fa-coins me-2"></i>Total Earnings
+                                    <div class="earnings">₹<span id="total-earnings">0</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="balance-label cyber-border3"> <i class="fas fa-users me-2"></i>Total Referrals
+                                    <div class="invitees"><i class="fas fa-user"></i> <span id="active-referrals">0</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Referral Code Card -->
+                    <div class="card referral-card mb-3 cyber-border3">
+                        <div class="card-body">
+                            <div class="referral-head"><i class="fas fa-user-friends me-2"></i>My Referral Code</div>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <div class="referral-code cyber-border3" id="user-referral-code">Loading...</div>
+                                <button class="btn btn-copy cyber-border3" id="copy-referral-button">
+                                    <i class="fas fa-copy me-1"></i>Copy
+                                </button>
+                            </div>
+                            <hr style="border-color: rgba(255,255,255,0.2); margin: 8px 0;">
+                            <div class="referral-head"><i class="fas fa-share-alt me-2"></i>My Referral Link</div>
+                            <div class="input-group mb-2 mt-2">
+                                <input type="text" class="form-control app-link cyber-border3" id="app-link" readonly>
+                                <button class="btn btn-copy cyber-border3" id="copy-app-button">
+                                    <i class="fas fa-copy me-1"></i>Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Referral History Table -->
+                    <div class="card history-card cyber-border">
+                        <div class="card-body">
+                            <h4 style="color: white; font-size: 10px; margin-bottom: 15px;"><i class="fas fa-history me-2"></i>Referral History</h4>
+                            <div class="table-container">
+                                <table class="referral-table">
+                                    <thead>
+                                        <tr>
+                                            <th>UID</th>
+                                            <th>Join Date</th>
+                                            <th>Amount</th>
+                                            <th>Type</th>
+                                            <th>Status</th>
+                                            <th>User</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="referral-history-table-body">
+                                        <tr>
+                                            <td colspan="6" class="text-center py-3">
+                                                <div class="spinner-border text-light" role="status" style="width: 20px; height: 20px;">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="referral-history-pagination" class="d-flex justify-content-center mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Modal (Hidden by default) -->
+                <div class="modal fade cyber-border2 d-none" id="successModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content" style="background: rgba(16, 30, 50, 0.9); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(0, 212, 255, 0.3);">
+                            <div class="modal-header border-0">
+                                <h5 class="modal-title text-success" style="font-size: 12px;"><i class="fas fa-check-circle me-2"></i>Success!</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body text-center">
+                                <i class="fas fa-gift text-success mb-2" style="font-size: 2rem;"></i>
+                                <h4 style="font-size: 12px;">Congratulations!</h4>
+                                <p style="font-size: 10px;">You've successfully used a referral code.</p>
+                                <p style="font-size: 10px;">₹15 has been added to your balance.</p>
+                            </div>
+                            <div class="modal-footer border-0 justify-content-center">
+                                <button type="button" class="btn btn-success" data-bs-dismiss="modal" style="font-size: 11px;">Continue</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Referral Used Modal (for referee) (Hidden by default) -->
+                <div class="modal fade cyber-border2 d-none" id="referralUsedModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content" style="background: rgba(16, 30, 50, 0.9); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(0, 212, 255, 0.3);">
+                            <div class="modal-header border-0">
+                                <h5 class="modal-title text-primary" style="font-size: 12px;"><i class="fas fa-user-plus me-2"></i>New Referral!</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body text-center">
+                                <i class="fas fa-handshake text-primary mb-2" style="font-size: 2rem;"></i>
+                                <h4 style="font-size: 12px;">Congratulations!</h4>
+                                <p style="font-size: 10px;">You have successfully invited a person.</p>
+                                <p style="font-size: 10px;">₹5 has been added to your balance.</p>
+                            </div>
+                            <div class="modal-footer border-0 justify-content-center">
+                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" style="font-size: 11px;">Great!</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="nav-container">
+        <div class="nav">
+            <div class="nav-item active" onclick="showSection('home')" data-section="home">
+                <i class="fas fa-home nav-icon"></i>
+                <span class="nav-text" style="font-size: 8px; color: white; font-family: fantasy;">Home</span>
+            </div>
+            <div class="nav-item" onclick="showSection('history')" data-section="history">
+                <i class="fas fa-book nav-icon"></i>
+                <span class="nav-text" style="font-size: 8px; color: white; font-family: fantasy;">Records</span>
+            </div>
+             <div class="nav-item" onclick="showSection('mails')" data-section="mails">
+                <i class="fas fa-envelope nav-icon"></i>
+                <span class="nav-text" style="font-size: 8px; color: white; font-family: fantasy;">Mails</span>
+                <!-- Notification badge added here -->
+                <div id="notificationBadge" class="notification-badge hidden"></div>
+            </div>
+            <div class="nav-item" onclick="showSection('promotion')" data-section="promotion">
+                <i class="fas fa-share-alt nav-icon"></i>
+                <span class="nav-text" style="font-size: 8px; color: white; font-family: fantasy;">Promotion</span>
+                <!-- New Referral Notification Dot -->
+                <div id="referralNotificationDot" class="referral-dot hidden"></div>
+            </div>
+            <div class="nav-item" onclick="window.location.href = 'profile.html'">
+                <i class="fas fa-user-cog nav-icon"></i>
+                <span class="nav-text" style="font-size: 8px; color: white; font-family: fantasy;">Me</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Profile Modal -->
+    <div class="profile-modal-overlay" id="profileModalOverlay">
+        <div class="profile-modal">
+            <div class="profile-form" id="profileForm">
+                <!-- Profile Picture Section -->
+                <div class="profile-pic-section">
+                    <img id="currentProfilePic" class="current-profile-pic" src="https://cdn-icons-png.flaticon.com/512/9203/9203764.png" alt="Profile Picture">
+                     <!-- Name -->
+                <div class="profile-input-group">
+                    <input type="text" class="profile-input" id="profileName" placeholder="Enter your name">
+                </div>
+                    <div class="profile-pic-grid" id="profilePicGrid">
+                        <!-- Profile pictures will be populated by JavaScript -->
+                    </div>
+                    
+                    <button class="local-gallery-btn" onclick="openLocalGallery()"></button>
+                    <input type="file" id="localGalleryInput" accept="image/*" style="display: none;" onchange="handleGalleryImage(event)">
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="profile-buttons">
+                    <button class="save-profile-btn" onclick="saveProfile()">Save Changes</button>
+                    <button class="cancel-profile-btn" onclick="closeProfileModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- NEW: Universal Referral Success Modal -->
+    <div class="referral-success-modal-overlay" id="referralSuccessModal">
+        <div class="referral-success-modal">
+            <div class="referral-success-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <div class="referral-success-title">CONGRATULATIONS!</div>
+            <div class="referral-success-message">
+                You have successfully referred a new user!
+            </div>
+            <div class="referral-success-amount">+₹5</div>
+            <div class="referral-success-message">
+                The amount has been added to your Account successfully
+            </div>
+            <button class="referral-success-btn" onclick="closeReferralSuccessModal()">
+                AWESOME!
+            </button>
+        </div>
+    </div>
+    
+    <!-- NEW: Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Name Entry Popup -->
+    <div class="popup-overlay" id="nameEntryOverlay">
+        <div class="name-popup">
+            <div class="name-popup-title">Welcome to Kamaai Kendra</div>
+            <div class="name-popup-message">Please enter your name to get started</div>
+            <input type="text" class="name-input" id="nameInput" placeholder="Enter your full name" maxlength="50">
+            <button class="name-popup-btn" onclick="saveUserName()">Continue</button>
+        </div>
+    </div>
+    
+    <!-- Popup -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup">
+            <div class="popup-title" id="popupTitle">Message</div>
+            <div class="popup-message" id="popupMessage"></div>
+            <div class="popup-buttons">
+                <button class="popup-btn popup-btn-primary" onclick="hidePopup()">OK</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div>Processing...</div>
+    </div>
+</body>
+</html>

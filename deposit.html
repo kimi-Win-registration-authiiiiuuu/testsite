@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kIMI WIN payments solutions</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- STYLE SECTION START -->
+   <link rel="stylesheet" href="deposit.css">
+  <!-- STYLE SECTION END -->
+</head>
+
+<body>
+  <!-- UPDATED HEADER SECTION WITH FIXED TOP BAR -->
+  <div class="header-container"><div class="header-text">DEPOSIT</div></div>
+    <button class="back-button" onclick="window.location.href='home.html'">
+        <i class="fas fa-angle-left"></i>
+    </button>
+    <button class="records-button" onclick="viewDepositHistory()">
+        <i class="fas fa-book"></i> 
+    </button>
+  
+  <!-- Amount Input Section -->
+  <div class="selectamountdisplay">
+      <input type="number" id="amountbox" class="amountinput" placeholder="Please Select or Enter an Amount to Deposit" min="50" max="50000" oninput="validateCustomAmount()" />
+      <div class="error-message" id="amountError"></div>
+      <div class="amount-display" id="selectedAmountDisplay">Selected Amount:200</div>
+  </div>
+  
+  <!-- Amount Options Section -->
+  <div class="container">
+      <button class="amountoptions" onclick="selectAmount(50)">50</button>
+      <button class="amountoptions" onclick="selectAmount(100)">100</button>
+      <button class="amountoptions selected" onclick="selectAmount(200)">200</button>
+      <button class="amountoptions" onclick="selectAmount(300)">300</button>
+      <button class="amountoptions" onclick="selectAmount(500)">500</button>
+      <button class="amountoptions" onclick="selectAmount(1000)">1000</button>
+      <button class="amountoptions" onclick="selectAmount(1500)">1500</button>
+      <button class="amountoptions" onclick="selectAmount(2000)">2000</button>
+      <button class="amountoptions" onclick="selectAmount(5000)">5000</button>
+      <button class="amountoptions" onclick="selectAmount(10000)">10000</button>
+      <button class="amountoptions" onclick="selectAmount(20000)">20000</button>
+      <button class="amountoptions" onclick="selectAmount(50000)">50000</button>
+  </div>
+<!-- Payment Method Section -->
+<div class="payment-section">
+  <div class="payment-header">
+    <span class="pmheader-text">Payment Method</span>
+  </div>
+
+  <div class="methods-container" id="paymentMethods">
+    <div class="method" id="method-zp">
+      <div class="method-logo zp-pay"></div>
+      <div class="method-text">ZP-PAY</div>
+    </div>
+
+    <div class="method" id="method-upi-vip">
+      <div class="method-logo upi-vip"></div>
+      <div class="method-text">UPI VIP</div>
+    </div>
+
+    <div class="method" id="method-upi-01">
+      <div class="method-logo upi-01"></div>
+      <div class="method-text">UPI 01</div>
+    </div>
+  </div>
+</div>
+<script>
+  const methods = document.querySelectorAll('#paymentMethods .method');
+  
+  // Create click SFX audio element
+  const clickSFX = new Audio();
+  clickSFX.src = 'https://audio.jukehost.co.uk/93zIHUwOUTFF1mpNMJlB1c647rqFsgEg';
+  clickSFX.volume = 0.3; // Adjust volume as needed
+
+  function setActive(method) {
+    // remove active styling from all
+    methods.forEach(m => {
+      m.style.background = 'rgba(0,0,0,0.5)';
+      m.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,0.05)';
+    });
+
+    // apply active styling
+    method.style.background =
+      'linear-gradient(180deg, rgba(108,11,195,0.5), rgba(158,0,202,0.6))';
+
+    method.style.boxShadow =
+      '0 .51px 0 rgba(0,0,0,0.35), 0 1.5px 0 rgba(0,0,0,0.35)';
+  }
+
+  // click handling
+  methods.forEach(method => {
+    method.addEventListener('click', () => {
+      // Play click SFX
+      clickSFX.currentTime = 0;
+      clickSFX.play().catch(e => console.log("Audio play failed:", e));
+      
+      // Set active method
+      setActive(method);
+    });
+  });
+
+  // ✅ select first method by default
+  if (methods.length > 0) {
+    setActive(methods[0]);
+  }
+</script>
+  
+  <!-- Amount Details Cards -->
+  <div class="amountdetails">
+    <div class="amount-card">
+      <div class="label">Cash</div>
+      <div class="value amountcard" id="depositamount">200.00</div>
+    </div>
+    <div class="amount-card">
+      <div class="label">Bonus</div>
+      <div class="value amountcard" id="bonusamount">10.00</div>
+    </div>
+  </div>
+  <div class="payment-header">
+    <span class="pmheader-text">Deposit Offer voucher</span>
+  </div>
+  <div class="offeramountdetails">
+    <div class="status-indicator">
+        <div class="greencircle"></div>
+    </div>
+
+    <div class="banner-wrapper">
+        <div class="offerbanner">
+        </div>
+    </div>
+
+    <div class="arrow-wrapper">
+        <i class="fas fa-angle-right"></i>
+    </div>
+</div>
+  
+  <!-- Deposit Now Button -->
+  <button class="depositBtn" onclick="openDepositModal()">DEPOSIT NOW</button>
+  
+  <!-- Additional Sections (Unchanged) -->
+  <style>
+/* General section container */
+.deposit-feedback-section {
+  width:100%;
+  background: transparent;
+  border-radius: 6px;
+  padding-top:10px;
+}
+
+/* Card style block for each section */
+.feedback-card {
+  background:rgba(0,0,0,0.5);
+  border-radius: 6px;
+  margin:5px 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 10px;
+  cursor: pointer;
+  border: 1px solid rgba(177, 25, 395, 0.15);
+}
+
+.feedback-card:active {
+  border:1px solid#fdbd01;
+}
+
+/* Icon section (left) */
+.feedback-icon {
+  background-repeat: no-repeat;
+  background-size: 40px 40px;
+  width: 40px;
+  height: 40px;
+  margin-right: 15px;
+}
+.feedback-icon1 {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  width: 45px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+/* Text section */
+.feedback-text {
+  color:rgba(190,144,430,0.9);
+  font-family: Segoe UI;
+  font-size: 12px;
+  font-weight: 900;
+  flex: 1;
+  text-align: left;
+}
+
+/* Arrow icon */
+.feedback-arrow {
+  font-size: 20px;
+  color:rgba(190,44,430,0.7);
+}
+
+/* Bottom Warning Section */
+.warning-box {
+  background:rgba(0,0,0,0.5);
+  border-radius: 6px;
+  padding: 5px;
+  font-size: 9px;
+  color: #f0f000;
+  font-weight: 600;
+  position: relative;
+  margin: 0px;
+  font-family:Segoe UI;
+  text-align:left;
+  
+}
+
+.warning-box li {
+  list-style: none;
+  margin-left: -35px;
+  margin-bottom: 5px;
+}
+</style>
+
+<!-- Main Section -->
+<div class="deposit-feedback-section">
+
+  <!-- Deposit Feedback Section -->
+  <div class="feedback-card" onclick="window.location.href='feedback.html'">
+    <div class="feedback-icon1" style="background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2dOwmjiwU2zTerue0curEIURyiR3TlSNLydjmzb7OGubX_t_W-DQOxCnhOezLowpee2jvxUb_LZJoz_vXtRJ0LiHMe2llLtQsI67sFPnSML-F489dELhLV5M1IsaL5JzFap8qJjYIf7akkyYwLHK6tM0EZ2NVjSXjvKeGumJELGAigM48YnkcKA1xaeg/s16000/1000110910.png');"></div>
+    <div class="feedback-text">Deposit Feedback</div>
+    <div class="feedback-arrow"><i class="fas fa-angle-right"></i></div>
+  </div>
+
+  <!-- Online Customer Service Section -->
+  <div class="feedback-card" onclick="window.location.href='chat.html'">
+    <div class="feedback-icon" style="background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcLCD3aI9TJHWvMYo_FO-C9IhuuEmPI5-AQeTn8n7ScwC3tmfrDpWzu9CosgbLjiNuh-E-r3vyi9CWi9Emcra77H3eRMkgFwNrzPMU4RxmXJWsMRhmFhjn7ZOQRhzcqY78IBH1Ruw8to6H3Le7Sjr8eDhiQbp4-9pDyhHsxqgekgIAMGVZe7iqLZZ2AVA/s16000/1000110907.png');"></div>
+    <div class="feedback-text">Online Customer Service</div>
+    <div class="feedback-arrow"><i class="fas fa-angle-right"></i></div>
+  </div>
+
+  <!-- Warning and Info Section -->
+  <div class="warning-box">
+    <ul>
+      <li>1.Make sure to verify details before submitting deposit.</li>
+      <li>2.Deposit amounts usually credits in just minutes.</li>
+      <li>3.Any problems with deposit, kindly email us at <a href="mailto:kimiapi92@gmail.com" style="color:#fdbd01; font-weight:600;">kimiapi92@gmail.com</a></li>
+    </ul>
+  </div>
+
+</div>
+
+  <!-- PAYMENT MODAL SECTION START -->
+  <div id="appModal" class="modal">
+    <div class="modal-content">
+      <!-- Modal title (dynamic) -->
+      <div class="modal-title" id="appTitle">Payment Window</div>
+      
+      <!-- QR Code Section -->
+      <div class="copy-section">
+        <div class="copy-section-title">SCAN QR CODE TO PAY</div>
+        <div style="text-align: center; margin: 15px 0;">
+          <img id="paymentQr" class="qr-image" src="" alt="Payment QR Code" style="width: 250px; height: 250px; margin: 0 auto;">
+        </div>
+      </div>
+      
+      <!-- Copy UPI Details Section -->
+      <div class="copy-section">
+        <div class="copy-section-title">OR PAY VIA UPI</div>
+        <div class="copy-item">
+          <div class="copy-text"><h5>UPI ID: kimiapi92@oksbi</h5></div>
+          <button class="copy-btn" onclick="copyText('kimiapi92@oksbi')">Copy <i class="fas fa-copy"></i></button>
+        </div>
+      </div>
+
+      <div class="copy-section">
+        <div class="copy-section-title">NOTE</div>
+        <p>Funds will not be added to wallet if incorrect UTR code is submitted</p>
+      </div>
+
+      <!-- UTR code input -->
+      <input type="text" id="reviewBox" class="review-input" placeholder=" Please enter your 12-digit payment UTR code" maxlength="12" pattern="\d{12}" title="Please enter exactly 12 digits" />
+
+      <!-- Submit review button -->
+      <button class="submit-review-btn" onclick="submitReview()">Submit UTR</button>
+      
+      <!-- Certification badges -->
+      <div class="certification-badges">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Seal_of_the_Reserve_Bank_of_India.svg/800px-Seal_of_the_Reserve_Bank_of_India.svg.png" alt="RBI Certified" class="certification-badge">
+        <img src="https://i0.wp.com/www.xamnation.com/wp-content/uploads/2018/06/NPCI_logo.jpg?w=1108&ssl=1" alt="NPCI Approved" class="certification-badge">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Government_of_India_logo.svg/500px-Government_of_India_logo.svg.png" alt="100% Secure" class="certification-badge">
+      </div>
+    </div>
+  </div>
+  <!-- PAYMENT MODAL SECTION END -->
+
+  <!-- MESSAGE MODAL SECTION START -->
+  <div id="messageModal" class="messagemodal">
+    <div class="modal-content">
+      <div class="message-modal-title" id="messageTitle">MESSAGE</div>
+      <div id="messageText" style="padding: 15px; text-align: center;"></div>
+      <div id="utrList" class="utr-list" style="display: none;"></div>
+      <button class="close-modal-btn" onclick="closeMessageModal()">Okay</button>
+    </div>
+  </div>
+  <!-- MESSAGE MODAL SECTION END -->
+  
+  <!-- UPDATED DEPOSIT HISTORY MODAL -->
+  <div id="depositHistoryModal" class="deposit-history-modal">
+    <div class="deposit-history-content">
+      <div class="deposit-history-header">
+        <div class="deposit-history-title">DEPOSIT RECORDS</div>
+        <span class="close-history" onclick="closeDepositHistory()"><i class="fas fa-times-circle"></i></span>
+      </div>
+      
+      <!-- Deposit Cards Container -->
+      <div class="deposit-cards-container" id="depositCardsContainer">
+        <!-- Deposit cards will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+<!-- SCRIPT SECTION START -->
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+ <script src="deposit.js"></script>
+</body>
+</html>

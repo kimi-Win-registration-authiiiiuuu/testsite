@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KIMI WIN • deposit</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ========== DISABLE SELECT & DRAG ========== */
+    * {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    img, a {
+        -webkit-user-drag: none;
+        -khtml-user-drag: none;
+        -moz-user-drag: none;
+        -o-user-drag: none;
+        user-drag: none;
+        pointer-events: auto;
+    }
+    iframe, embed, object, video {
+        pointer-events: none;
+    }
+    body {
+        cursor: default;
+    }
+    /* ========== MAIN STYLES (from user CSS) ========== */
+    body {
+        background: linear-gradient(0deg, rgba(100,80,444,0.95) 0%, #893BFF 50%, #5539CC 100%);
+        background-attachment: fixed;
+        color: #333;
+        min-height: 100vh;
+        padding: 5px;
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: center;
+        color: #2d3748;
+        height: 100%;
+        min-height: 100%;
+        max-height: 100vh;
+        margin: 0;
+    }
+    .header-container {
+        min-width: 100vw;
+        object-fit: cover;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 110;
+        background-size: 100% 100%;
+        max-width: 100vw;
+        height: 35px;
+        font-weight: 900;
+        padding: 5px;
+        color: #fdbd01;
+        text-shadow: 0 1px 1px rgba(0,0,0,0.9);
+        width: 100vw;
+        background: linear-gradient(0deg, rgba(190,80,150,0.2) 0%, #893BFF 10%, #5539CC 100%);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .header-text {
+        color: white;
+        font-family: Segoe UI;
+        font-size: 1rem;
+        flex-grow: 1;
+        text-align: center;
+    }
+    .back-button {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        background: transparent;
+        color: #fdbd01;
+        border: none;
+        cursor: pointer;
+        font-size: 25px;
+        font-weight: 900;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        text-decoration: none;
+        padding: 0;
+        margin: 0;
+        text-shadow: 1px 1px 0 #eee, 2px 2px 0 #333, 3px 3px 0 #333;
+    }
+    .back-button:hover { transform: translateX(-2px); }
+    .back-button:active { transform: translateX(-5px); }
+    .records-button {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        background: transparent;
+        color: #fdbd01;
+        border: none;
+        cursor: pointer;
+        font-size: 20px;
+        font-weight: 900;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        text-decoration: none;
+        padding: 0;
+        margin-right: 0;
+        text-shadow: 1px 1px 0 #eee, 2px 2px 0 #333, 3px 3px 0 #333;
+    }
+    .records-button:hover { transform: translateY(-2px); }
+    h2, h3, h6, p, .card-content, .copy-text, .modal-content p { font-size: small; }
+    .certification-badges {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 10px 0;
+    }
+    .certification-badge {
+        width: 60px;
+        height: 30px;
+        object-fit: contain;
+    }
+    p {
+        color: black;
+        font-weight: 900;
+        font-size: 8px;
+        font-family: fantasy;
+        text-transform: uppercase;
+        background: #EEEEEE;
+    }
+    h5 {
+        color: black;
+        margin: 5px;
+        border-radius: 5px;
+        display: inline-block;
+        align-content: center;
+        text-align: center;
+        font-size: 10px;
+        font-family: fantasy;
+    }
+    .selectamountdisplay {
+        margin-top: 55px;
+        width: 100%;
+        background: transparent;
+        padding-top: 5px;
+        padding-bottom: 10px;
+    }
+    .amountinput {
+        width: 95%;
+        height: 25px;
+        background: rgba(0,0,0,0.5);
+        border: none;
+        outline: none;
+        border-radius: 4px;
+        color: rgba(255,255,255,0.8);
+        font-size: 14px;
+        text-align: left;
+        font-family: Segoe UI;
+        padding-left: 10px;
+    }
+    .container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        width: 98%;
+        margin-top: 10px;
+        justify-self: center;
+    }
+    .amountoptions {
+        background: rgba(0,0,0,0.5);
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        font-family: Segoe UI;
+        padding: 5px;
+        border-radius: 4px;
+        background-size: 100% 100%;
+        text-align: center;
+        cursor: pointer;
+        border: 1px solid rgba(0,0,0,0.2);
+        width: 100%;
+        transition: all 0.3s ease;
+        text-shadow: 2px 2px 4px rgba(250,42,85,0.1);
+    }
+    .amountoptions:hover,
+    .amountoptions.selected {
+        background: linear-gradient(180deg, rgba(108,11,195,0.5), rgba(158,0,202,0.6));
+        box-shadow: 0 .51px 0 rgba(0,0,0,0.35), 0 1px 0 rgba(0,0,0,0.35);
+    }
+    .amountdetails {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 5px;
+        max-width: 100%;
+        margin: 0 auto;
+        background: rgba(0,0,0,0.5);
+        border-radius: 6px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    .offeramountdetails {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-left: 3px;
+        max-width: 100%;
+        margin: 10px auto;
+        background: linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+        border-radius: 6px;
+        overflow: hidden;
+    }
+    .status-indicator {
+        width: 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .greencircle {
+        background: #00ff3c;
+        height: 10px;
+        width: 10px;
+        border: 1px solid black;
+        outline: 2px solid white;
+        border-radius: 50%;
+        box-shadow: 0 0 6px rgba(0,255,60,0.8);
+    }
+    .banner-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+    }
+    .offerbanner {
+        position: relative;
+        height: 75px;
+        width: 100%;
+        max-width: 100%;
+        background: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEijjOlD1Po2IOntvg26VP5etWM6M6tKEroOqkUK4A0IwXMVsI43lO5SiIaLD1nJNhEWuiauHKlOWg1XtT7VOprD86-RcidAtFrTcrT_oIlBytW6gs7-OIcnkFcrXq5tv2B0VPQXas-xXYqX0k3229oqqICNK39xNaoWg58ww3y4sTEFEtBXD4EM1ZhyphenhyphenTQo/s16000/1000110992.png') no-repeat center;
+        background-size: 100% 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: -5px;
+        margin-bottom: -5px;
+    }
+    .offerbanner:active { transform: scale(0.95); }
+    .banner-text {
+        font-size: 24px;
+        font-weight: bold;
+        color: #c0392b;
+        text-shadow: 1px 1px 0 #ffd97a;
+        font-family: "Trebuchet MS", serif;
+    }
+    .arrow-wrapper {
+        width: 25px;
+        min-height: 75px;
+        max-height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgba(0,0,0,0.2);
+        border-top-right-radius: 4px;
+        border-bottom-right-radius: 4px;
+    }
+    .arrow-wrapper i {
+        font-size: 26px;
+        color: #ffffff;
+    }
+    .arrow-wrapper i:active { transform: scale(0.5); }
+    .amount-card {
+        background: radial-gradient(circle at top, rgba(40,120,95,0.45), rgba(5,25,20,0.95));
+        border: 0.6px solid rgba(0,0,0,0.5);
+        outline: 1.4px solid #fdbd01;
+        border-radius: 4px;
+        padding: 0;
+        color: #ffffff;
+        box-shadow: inset 0 3px 36px rgba(255,0,255,0.2), inset 0 -3px 20px rgba(255,0,255,0.3);
+        overflow: hidden;
+        position: relative;
+    }
+    .amount-card::after {
+        content: "";
+        position: absolute;
+        top: 110%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle at center, rgba(0,0,0,0.0) 0%, transparent 100%), repeating-conic-gradient(from 0deg, rgba(0,0,0,0.01) 0deg 5deg, rgba(182,0,238,0.09) 6deg 10deg);
+        width: 300px;
+        height: 300px;
+        border-radius: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+    .amount-card .label {
+        color: #43f0c8;
+        font-size: 10px;
+        font-weight: 500;
+        margin-bottom: 2px;
+        text-align: left;
+        padding: 1px 3px;
+        background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.5) 20%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.1) 80%, rgba(0,0,0,0.01) 100%);
+    }
+    .amount-card .value {
+        font-size: 12px;
+        font-weight: 900;
+        text-align: center;
+        letter-spacing: 1px;
+        text-shadow: 0 0 5px rgba(205,55,333,0.9), 0 0 10px rgba(205,25,445,0.6), 0 0 15px rgba(255,65,555,0.3);
+    }
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: white;
+        backdrop-filter: blur(0px);
+        animation: fadeIn 0.1s ease-out;
+        text-align: center;
+        max-width: 100vw;
+    }
+    .messagemodal {
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        text-align: center;
+        max-width: 100vw;
+    }
+    .modal-content {
+        background: white;
+        border-radius: 15px;
+        width: 100vw;
+        text-align: center;
+        position: absolute;
+        align-content: center;
+        justify-content: center;
+        justify-items: center;
+    }
+    .modal-title {
+        background: transparent;
+        color: black;
+        font-size: 20px;
+        font-family: "Digital-7", "DS-DIGIT", "Seven Segment", fantasy;
+        font-weight: 900;
+        margin-bottom: -2px;
+        text-shadow: none;
+        padding: 2px 8px;
+        margin-top: 5px;
+        border-top-right-radius: 6px;
+        border-top-left-radius: 6px;
+    }
+    .message-modal-title {
+        background: rgba(0,0,0,0.9);
+        color: #fdbd01;
+        font-size: 20px;
+        font-family: "Digital-7", "DS-DIGIT", "Seven Segment", fantasy;
+        font-weight: 900;
+        margin-bottom: -2px;
+        text-shadow: none;
+        padding: 2px 8px;
+        margin-top: -30px;
+        border-top-right-radius: 6px;
+        border-top-left-radius: 6px;
+        border: 2px solid #fdbd01;
+    }
+    .copy-section {
+        margin-bottom: 8px;
+        overflow: auto;
+        border: 1px solid rgba(52,152,219,0.9);
+        color: black;
+        border-radius: 4px;
+    }
+    .copy-section-title {
+        color: Black;
+        padding-top: 5px;
+        text-shadow: none;
+        font-weight: 900;
+        font-family: fantasy;
+        font-size: 14px;
+    }
+    .copy-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 4px 5px;
+        font-size: 10px;
+        background: #C0C0C0;
+        font-family: fantasy;
+    }
+    .copy-text {
+        font-size: 10px;
+        color: white;
+        text-align: center;
+        flex: 1;
+        font-weight: 900;
+        font-family: fantasy;
+        text-shadow: 2px 2px 4px rgba(250,42,85,0.01);
+    }
+    .copy-btn {
+        background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+        color: white;
+        border: none;
+        font-size: 7px;
+        padding: 4px 6px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        margin-left: 8px;
+        box-shadow: 0 3px 8px rgba(75,108,183,0.4);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        text-shadow: 2px 2px 4px rgba(250,42,85,0.2);
+    }
+    .copy-btn::after {
+        content: '✓ Copied!';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1a936f 0%, #88d498 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        text-shadow: 2px 2px 4px rgba(250,42,85,0.9);
+    }
+    .copy-btn.copied::after { opacity: 1; }
+    .review-input {
+        width: 90vw;
+        padding: 6px;
+        border-radius: 6px;
+        border: 1px solid rgba(0,0,0,0.8);
+        outline: 2px solid rgba(0,0,0,0.3);
+        margin-bottom: 8px;
+        font-family: Segoe UI;
+    }
+    .submit-review-btn {
+        color: black;
+        font-weight: 900;
+        padding: 5px 10px;
+        border-radius: 25px;
+        cursor: pointer;
+        margin: 2px;
+        font-family: fantasy;
+        font-size: 18px;
+    }
+    .close-modal-btn {
+        color: white;
+        font-weight: 900;
+        border: 2px solid white;
+        padding: 2px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        margin: 2px;
+        font-family: Segoe UI;
+        background: rgba(0,0,0,0.9);
+        font-size: 18px;
+    }
+    .depositBtn {
+        background: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgblH1VThPIvWAyTLgZFEi67yZybhnsLRq5jpUivmnoIefVXw79_L_jqf-8DjCHi_y8JVf2CrlJvsXZNrj6CSIJWfjDENRVJKlPk9L_AAZrgq74b3pC_2CtAvPtMtr9sC5F8mRqmjLhcWPbqydsC1xy8LTYA4DNT35Ub28ZatyPSIUREf0vXy0ufLkF-J4/s16000/1000110830.png'), rgba(0,0,0,0.7);
+        border-radius: 50px;
+        background-size: 100% 100%;
+        color: white;
+        font-family: Segoe UI;
+        font-weight: 900;
+        border: none;
+        padding: 10px 25px;
+        cursor: pointer;
+        margin: 2px;
+        box-shadow: 0 2px 1px rgba(0,0,0,1.3);
+        text-shadow: 0 0 2px #003366, 0 0 2px #003366, 0 0 2px #003366, 0 0 2px #003366;
+        margin-top: 10px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+    }
+    .depositBtn:active { transform: scale(0.98); }
+    #messageModal .modal-content {
+        position: fixed;
+        top: 40%;
+        max-width: 90%;
+        justify-self: center;
+        text-align: center;
+        padding: 5px;
+        font-family: Segoe UI;
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+        background: transparent;
+        animation: none;
+        filter: drop-shadow(0 0 15px #0ff) drop-shadow(0 0 30px #0ff) drop-shadow(0 0 45px #0ff) drop-shadow(0 0 60px #0ff);
+    }
+    #messageText {
+        color: rgba(255,255,255,1.9);
+        font-family: fantasy;
+        padding: 12px 0;
+        text-shadow: 2px 2px 4px rgba(250,42,85,0.1);
+        padding: 5px;
+        border-radius: 6px;
+        letter-spacing: 0.05em;
+        background: rgba(9,0,22,0.99);
+        border: 2px solid #fdbd01;
+        border-radius: 5px;
+        animation: none;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .deposit-history-modal {
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        max-width: 100vw;
+        height: 100vh;
+        background: radial-gradient(circle at center, rgba(125,44,155,0.99), rgba(128,11,155,0.99)), url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIdgLmOey-Wazo6OgYRZ84ytYF0kFvOpSs-5IeXzAkR8-A_YCd8t7krTINX-j00riNttDSkk1ZW_iem-FiTF7HotxoM1vGPREO4P33FLnYEC6a7zCf6FCW98wyGkHJvXRMgGMcO_dZgg0ieu18RQYPxkCNDaKoLcPUDQdXIAuXXqnQlMt_qN9WjAG7zlA/s16000/1000110623.png');
+        background-blend-mode: overlay;
+        background-size: 100% 100%;
+        background-attachment: fixed;
+        overflow: hidden;
+        animation: modalSlideIn 0.1s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    @keyframes modalSlideIn {
+        from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .deposit-history-content {
+        height: 100%;
+        width: 100%;
+        position: relative;
+    }
+    .deposit-history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        padding: 5px;
+        border-bottom: 2px solid rgba(0,230,235,0.7);
+        font-size: 12px;
+        font-family: fantasy;
+        position: relative;
+        width: 100%;
+        background: linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(11,0,22,0.5) 15%, rgba(22,0,44,0.5) 20%, rgba(44,10,88,0.5) 30%, rgba(88,20,166,0.5) 40%, rgba(166,40,360,0.5) 50%, rgba(88,20,166,0.5) 60%, rgba(44,10,88,0.5) 70%, rgba(22,0,44,0.5) 80%, rgba(11,0,22,0.5) 85%, rgba(0,0,0,0.5) 100%);
+    }
+    .deposit-history-title {
+        color: #00ffcc;
+        font-weight: 900;
+        font-size: 20px;
+        text-shadow: 0 0 10px rgba(0,255,204,0.7);
+        letter-spacing: 1px;
+        font-family: fantasy;
+        text-transform: uppercase;
+        margin: 5px;
+    }
+    .close-history {
+        position: fixed;
+        top: 5px;
+        right: 5px;
+        color: #00ffcc;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .close-history:hover { color: #00ffcc; transform: scale(1.2); }
+    .deposit-cards-container {
+        padding: 10px;
+        display: grid;
+        gap: 10px;
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+    .deposit-card {
+        background: rgba(0,0,0,0.4);
+        border-radius: 8px;
+        padding: 12px;
+        border: 1px solid rgba(0,230,235,0.3);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        display: grid;
+        grid-template-rows: auto auto auto;
+        gap: 8px;
+    }
+    .card-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .amount-section {
+        font-size: 18px;
+        font-weight: 900;
+        color: #E2F516;
+        text-shadow: 0 0 8px rgba(226,245,22,0.6);
+    }
+    .status-section {
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-weight: 900;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: inline-block;
+        text-align: center;
+        border: 1px solid rgba(0,230,235,0.5);
+    }
+    .status-pending { background: linear-gradient(135deg,#FFA500,#FF8C00); color:#000; box-shadow:0 0 10px rgba(255,165,0,0.5); }
+    .status-processing { background: linear-gradient(135deg,#2196F3,#1976D2); color:#fff; box-shadow:0 0 10px rgba(33,150,243,0.5); }
+    .status-success { background: linear-gradient(135deg,#4CAF50,#388E3C); color:#fff; box-shadow:0 0 10px rgba(76,175,80,0.5); }
+    .status-failed { background: linear-gradient(135deg,#F44336,#D32F2F); color:#fff; box-shadow:0 0 10px rgba(244,67,54,0.5); }
+    .code-section {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        color: white;
+    }
+    .copy-btn-small {
+        background: transparent;
+        border: 1px solid rgba(0,230,235,0.5);
+        color: #00ffcc;
+        padding: 3px 6px;
+        border-radius: 3px;
+        font-size: 9px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .copy-btn-small:hover { background: rgba(0,255,204,0.1); }
+    .bottom-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 10px;
+        color: #cccccc;
+    }
+    .support-btn {
+        background: linear-gradient(135deg,#3a7bd5,#00d2ff);
+        color: white;
+        border: 1px solid rgba(0,230,235,0.5);
+        padding: 5px 8px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 900;
+        font-size: 9px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 10px rgba(58,123,213,0.3);
+        font-family: Segoe UI;
+    }
+    .support-btn:hover { box-shadow: 0 0 15px rgba(58,123,213,0.5); }
+    .empty-deposit {
+        text-align: center;
+        padding: 40px 20px;
+        color: rgba(255,255,255,0.7);
+        font-size: 16px;
+    }
+    .empty-deposit i {
+        font-size: 40px;
+        margin-bottom: 15px;
+        display: block;
+        color: rgba(0,255,204,0.5);
+    }
+    .error-message { color: #ff6b6b; font-size: 12px; font-weight: bold; margin-top: 5px; display: none; }
+    .amount-display { color: #fdbd01; font-weight: 900; font-size: 14px; margin: 5px 0; }
+    .payment-section {
+        background: transparent;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        color: #bfffe8;
+    }
+    .payment-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        margin-top: 10px;
+        background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.5) 20%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.1) 80%, rgba(0,0,0,0.01) 100%);
+        border-left: 2px solid #18f3b0;
+        padding: 4px;
+    }
+    .pmheader-text {
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: 0.4px;
+        color: #18f3b0;
+        font-family: Segoe UI;
+    }
+    .methods-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+    }
+    .method {
+        background: rgba(0,0,0,0.5);
+        border-radius: 4px;
+        padding: 2px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #e9fff7;
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+        text-align: center;
+        cursor: pointer;
+    }
+    .method:active {
+        background: linear-gradient(180deg, rgba(108,11,195,0.5), rgba(158,0,202,0.6));
+        box-shadow: 0 .51px 0 rgba(0,0,0,0.35), 0 1px 0 rgba(0,0,0,0.35);
+    }
+    .method-logo {
+        width: 25px;
+        height: 25px;
+        border-radius: 4px;
+        background-size: cover;
+        background-position: center;
+        flex-shrink: 0;
+    }
+    .method-logo.zp-pay { background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiOy__Ik8gW2TWe-nIOuhSY7JYwNtq4dUOWHUj3vm3uv_0UiGXhYH6hj2-q3WMvJSpJymWOyF6ahBsEFQ-nXmGfpW55KmwR4ZIcUOhyeWYM7AT_vVWrZGqjwIEjHENoWp55HryvvlcK5sH2yqPkh_pCvF93kyV-JRD5a9I8C8lPuoVApkGZOi-XgCJbft8/s16000/1000110975.png'); background-color:#fff; }
+    .method-logo.upi-vip { background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiaooYxdqZXlre4wT3foCurGdZUGESaQ9JKjwvLn-V_-nvxy7xID87iyDiYD1aaGhb6oZHesBshv_axJYxrrtP8iTsOmUSH248QxZB8BBTTCNkyZ5zeMxB6XpM3IDVCeDmaNJKcNgmtVWBWwX3XDG6svath9tXN8tNM5b2C9wJUt6xwbG7FtFov86QzR-o/s16000/1000110976.png'); background-color:#fff; }
+    .method-logo.upi-01 { background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiz318JF95GDQ4meyaWrnNflyk0WhHDkc3LE_0EGBT7iNgaW5PlsOR3quj7vz_cEgILwFGt-5g1DGcs1p2nh27CzH4QEgJYO8T9CDj8tE6pZCAY2X1ui5bYUmwUDCYw-jo2P2tFGGeWDTPlwJmPNoq9RoCQloHQ8SzuRGZ5hiOPaOtaDeM47nJKsL6VcUA/s16000/1000110974.png'); background-color:#fff; }
+    .method-text { font-size: 12px; font-weight: 800; letter-spacing: 0.3px; white-space: nowrap; }
+    .deposit-feedback-section {
+        width: 100%;
+        background: transparent;
+        border-radius: 6px;
+        padding-top: 10px;
+    }
+    .feedback-card {
+        background: rgba(0,0,0,0.5);
+        border-radius: 6px;
+        margin: 5px 0px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-right: 10px;
+        cursor: pointer;
+        border: 1px solid rgba(177,25,395,0.15);
+    }
+    .feedback-card:active { border: 1px solid #fdbd01; }
+    .feedback-icon {
+        background-repeat: no-repeat;
+        background-size: 40px 40px;
+        width: 40px;
+        height: 40px;
+        margin-right: 15px;
+    }
+    .feedback-icon1 {
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        width: 45px;
+        height: 40px;
+        margin-right: 10px;
+    }
+    .feedback-text {
+        color: rgba(190,144,430,0.9);
+        font-family: Segoe UI;
+        font-size: 12px;
+        font-weight: 900;
+        flex: 1;
+        text-align: left;
+    }
+    .feedback-arrow {
+        font-size: 20px;
+        color: rgba(190,44,430,0.7);
+    }
+    .warning-box {
+        background: rgba(0,0,0,0.5);
+        border-radius: 6px;
+        padding: 5px;
+        font-size: 9px;
+        color: #f0f000;
+        font-weight: 600;
+        position: relative;
+        margin: 0px;
+        font-family: Segoe UI;
+        text-align: left;
+    }
+    .warning-box li {
+        list-style: none;
+        margin-left: -35px;
+        margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- FIXED HEADER -->
+<div class="header-container"><div class="header-text">DEPOSIT</div></div>
+<button class="back-button" onclick="window.location.href='home.html'">
+    <i class="fas fa-angle-left"></i>
+</button>
+<button class="records-button" onclick="viewDepositHistory()">
+    <i class="fas fa-book"></i> 
+</button>
+
+<!-- Amount Input -->
+<div class="selectamountdisplay">
+    <input type="number" id="amountbox" class="amountinput" placeholder="Please Select or Enter an Amount to Deposit" min="50" max="50000" oninput="validateCustomAmount()" />
+    <div class="error-message" id="amountError"></div>
+    <div class="amount-display" id="selectedAmountDisplay">Selected Amount:200</div>
+</div>
+
+<!-- Amount Buttons (event passed to support script) -->
+<div class="container">
+    <button class="amountoptions" onclick="selectAmount(50, event)">50</button>
+    <button class="amountoptions" onclick="selectAmount(100, event)">100</button>
+    <button class="amountoptions selected" onclick="selectAmount(200, event)">200</button>
+    <button class="amountoptions" onclick="selectAmount(300, event)">300</button>
+    <button class="amountoptions" onclick="selectAmount(500, event)">500</button>
+    <button class="amountoptions" onclick="selectAmount(1000, event)">1000</button>
+    <button class="amountoptions" onclick="selectAmount(1500, event)">1500</button>
+    <button class="amountoptions" onclick="selectAmount(2000, event)">2000</button>
+    <button class="amountoptions" onclick="selectAmount(5000, event)">5000</button>
+    <button class="amountoptions" onclick="selectAmount(10000, event)">10000</button>
+    <button class="amountoptions" onclick="selectAmount(20000, event)">20000</button>
+    <button class="amountoptions" onclick="selectAmount(50000, event)">50000</button>
+</div>
+
+<!-- Payment Methods (inline script kept but uses global clickSFX? we keep as is) -->
+<div class="payment-section">
+  <div class="payment-header"><span class="pmheader-text">Payment Method</span></div>
+  <div class="methods-container" id="paymentMethods">
+    <div class="method" id="method-zp"><div class="method-logo zp-pay"></div><div class="method-text">ZP-PAY</div></div>
+    <div class="method" id="method-upi-vip"><div class="method-logo upi-vip"></div><div class="method-text">UPI VIP</div></div>
+    <div class="method" id="method-upi-01"><div class="method-logo upi-01"></div><div class="method-text">UPI 01</div></div>
+  </div>
+</div>
+
+<!-- Amount Cards -->
+<div class="amountdetails">
+    <div class="amount-card"><div class="label">Cash</div><div class="value amountcard" id="depositamount">200.00</div></div>
+    <div class="amount-card"><div class="label">Bonus</div><div class="value amountcard" id="bonusamount">10.00</div></div>
+</div>
+
+<!-- Offer Banner -->
+<div class="payment-header"><span class="pmheader-text">Deposit Offer voucher</span></div>
+<div class="offeramountdetails">
+    <div class="status-indicator"><div class="greencircle"></div></div>
+    <div class="banner-wrapper"><div class="offerbanner"></div></div>
+    <div class="arrow-wrapper"><i class="fas fa-angle-right"></i></div>
+</div>
+
+<!-- Deposit Button -->
+<button class="depositBtn" onclick="openDepositModal()">DEPOSIT NOW</button>
+
+<!-- Feedback & Support Section -->
+<div class="deposit-feedback-section">
+  <div class="feedback-card" onclick="window.location.href='feedback.html'">
+    <div class="feedback-icon1" style="background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2dOwmjiwU2zTerue0curEIURyiR3TlSNLydjmzb7OGubX_t_W-DQOxCnhOezLowpee2jvxUb_LZJoz_vXtRJ0LiHMe2llLtQsI67sFPnSML-F489dELhLV5M1IsaL5JzFap8qJjYIf7akkyYwLHK6tM0EZ2NVjSXjvKeGumJELGAigM48YnkcKA1xaeg/s16000/1000110910.png');"></div>
+    <div class="feedback-text">Deposit Feedback</div>
+    <div class="feedback-arrow"><i class="fas fa-angle-right"></i></div>
+  </div>
+  <div class="feedback-card" onclick="window.location.href='chat.html'">
+    <div class="feedback-icon" style="background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcLCD3aI9TJHWvMYo_FO-C9IhuuEmPI5-AQeTn8n7ScwC3tmfrDpWzu9CosgbLjiNuh-E-r3vyi9CWi9Emcra77H3eRMkgFwNrzPMU4RxmXJWsMRhmFhjn7ZOQRhzcqY78IBH1Ruw8to6H3Le7Sjr8eDhiQbp4-9pDyhHsxqgekgIAMGVZe7iqLZZ2AVA/s16000/1000110907.png');"></div>
+    <div class="feedback-text">Online Customer Service</div>
+    <div class="feedback-arrow"><i class="fas fa-angle-right"></i></div>
+  </div>
+  <div class="warning-box">
+    <ul>
+      <li>1.Make sure to verify details before submitting deposit.</li>
+      <li>2.Deposit amounts usually credits in just minutes.</li>
+      <li>3.Any problems with deposit, kindly email us at <a href="mailto:kimiapi92@gmail.com" style="color:#fdbd01; font-weight:600;">kimiapi92@gmail.com</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL (DYNAMIC UPI) -->
+<div id="appModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-title" id="appTitle">Payment Window</div>
+    <div class="copy-section">
+      <div class="copy-section-title">SCAN QR CODE TO PAY</div>
+      <div style="text-align: center; margin: 15px 0;">
+        <img id="paymentQr" class="qr-image" src="" alt="Payment QR Code" style="width: 250px; height: 250px; margin: 0 auto;">
+      </div>
+    </div>
+    <div class="copy-section">
+      <div class="copy-section-title">OR PAY VIA UPI</div>
+      <div class="copy-item">
+        <div class="copy-text"><h5>UPI ID: <span id="upiIdDisplay">kimiapi92@oksbi</span></h5></div>
+        <!-- copy using global UNIVERSAL_UPI_ID variable -->
+        <button class="copy-btn" onclick="copyText(UNIVERSAL_UPI_ID)">Copy <i class="fas fa-copy"></i></button>
+      </div>
+    </div>
+    <div class="copy-section">
+      <div class="copy-section-title">NOTE</div>
+      <p>Funds will not be added to wallet if incorrect UTR code is submitted</p>
+    </div>
+    <input type="text" id="reviewBox" class="review-input" placeholder=" Please enter your 12-digit payment UTR code" maxlength="12" pattern="\d{12}" title="Please enter exactly 12 digits" />
+    <button class="submit-review-btn" onclick="submitReview()">Submit UTR</button>
+    <div class="certification-badges">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Seal_of_the_Reserve_Bank_of_India.svg/800px-Seal_of_the_Reserve_Bank_of_India.svg.png" alt="RBI Certified" class="certification-badge">
+      <img src="https://i0.wp.com/www.xamnation.com/wp-content/uploads/2018/06/NPCI_logo.jpg?w=1108&ssl=1" alt="NPCI Approved" class="certification-badge">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Government_of_India_logo.svg/500px-Government_of_India_logo.svg.png" alt="100% Secure" class="certification-badge">
+    </div>
+  </div>
+</div>
+
+<!-- MESSAGE MODAL -->
+<div id="messageModal" class="messagemodal">
+  <div class="modal-content">
+    <div class="message-modal-title" id="messageTitle">MESSAGE</div>
+    <div id="messageText" style="padding: 15px; text-align: center;"></div>
+    <div id="utrList" class="utr-list" style="display: none;"></div>
+    <button class="close-modal-btn" onclick="closeMessageModal()">Okay</button>
+  </div>
+</div>
+
+<!-- DEPOSIT HISTORY MODAL -->
+<div id="depositHistoryModal" class="deposit-history-modal">
+  <div class="deposit-history-content">
+    <div class="deposit-history-header">
+      <div class="deposit-history-title">DEPOSIT RECORDS</div>
+      <span class="close-history" onclick="closeDepositHistory()"><i class="fas fa-times-circle"></i></span>
+    </div>
+    <div class="deposit-cards-container" id="depositCardsContainer"></div>
+  </div>
+</div>
+
+<!-- FIREBASE & MAIN SCRIPT (MODIFIED TO WORK WITH HTML) -->
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+
+<script>
+// ==================== IMPROVED SOUND SYSTEM (from user script) ====================
+let audioContext;
+let isAudioContextInitialized = false;
+const SFX_POOL_SIZE = 5;
+const sfxBuffers = {};
+const sfxPool = {};
+
+const soundUrls = {
+  click: 'https://audio.jukehost.co.uk/dJcPA33b1HQxZbNuq3SCyi9ejzBKXHJM',
+  copy: 'https://audio.jukehost.co.uk/BYniuJVgZDVPXqAsJnbNQQMT2OBggWh2',
+  modalClose: 'https://audio.jukehost.co.uk/4Uj1GPG7G07rx3FJCXKbYLRopwZEvEKj',
+  alert: 'https://audio.jukehost.co.uk/iuYcwaUqqpWDVpLOraOIz0OgqeaZSfT7',
+  success: 'https://audio.jukehost.co.uk/93zIHUwOUTFF1mpNMJlB1c647rqFsgEg'
+};
+
+function initializeAudioSystem() {
+  try {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    isAudioContextInitialized = true;
+    preloadAllSounds();
+    console.log('Audio system initialized');
+  } catch (error) {
+    console.error('Audio init failed:', error);
+    initializeFallbackAudio();
+  }
+}
+
+let fallbackAudioElements = {};
+function initializeFallbackAudio() {
+  for (const [key, url] of Object.entries(soundUrls)) {
+    fallbackAudioElements[key] = new Audio(url);
+    fallbackAudioElements[key].preload = 'auto';
+  }
+}
+
+async function preloadAllSounds() {
+  if (!isAudioContextInitialized) return;
+  for (const [soundName, url] of Object.entries(soundUrls)) {
+    try {
+      const response = await fetch(url);
+      const arrayBuffer = await response.arrayBuffer();
+      const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+      sfxBuffers[soundName] = audioBuffer;
+      sfxPool[soundName] = [];
+      for (let i = 0; i < SFX_POOL_SIZE; i++) {
+        sfxPool[soundName].push({ buffer: audioBuffer, source: null, lastPlayed: 0 });
+      }
+    } catch (e) { console.error(`Preload ${soundName} failed:`, e); }
+  }
+}
+
+function playSound(soundName) {
+  try {
+    if (!isAudioContextInitialized || !sfxPool[soundName]) { playFallbackSound(soundName); return; }
+    if (audioContext.state === 'suspended') audioContext.resume();
+    const pool = sfxPool[soundName];
+    const now = Date.now();
+    for (const sound of pool) {
+      if (!sound.source || sound.source.playbackState === sound.source.FINISHED) { playSoundFromPool(sound); return; }
+    }
+    let oldest = pool[0];
+    for (const s of pool) if (s.lastPlayed < oldest.lastPlayed) oldest = s;
+    playSoundFromPool(oldest);
+  } catch (e) { playFallbackSound(soundName); }
+}
+
+function playSoundFromPool(sound) {
+  sound.source = audioContext.createBufferSource();
+  sound.source.buffer = sound.buffer;
+  sound.source.connect(audioContext.destination);
+  sound.source.start(0);
+  sound.lastPlayed = Date.now();
+  sound.source.onended = () => { sound.source = null; };
+}
+
+function playFallbackSound(soundName) {
+  try { if (fallbackAudioElements[soundName]) { fallbackAudioElements[soundName].currentTime = 0; fallbackAudioElements[soundName].play().catch(()=>{}); } } catch (e) {}
+}
+
+// ==================== FIREBASE CONFIG ====================
+const firebaseConfig = {
+  apiKey: "AIzaSyD0Ne46PQqmvUnsq89GUJlKfLpWvsHmtbk",
+  authDomain: "kimi-win-90b82.firebaseapp.com",
+  databaseURL: "https://kimi-win-90b82-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "kimi-win-90b82",
+  storageBucket: "kimi-win-90b82.firebasestorage.app",
+  messagingSenderId: "889222798634",
+  appId: "1:889222798634:web:86770b996003152f19d253"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+const auth = firebase.auth();
+
+let currentAppLinks = [];
+let amountQrCodes = {};
+let UNIVERSAL_UPI_ID = '';
+let predefinedAmounts = [];
+let customAmountQrFallback = '';
+
+// Function to update UPI display in modal
+function updateUpiDisplay() {
+  const span = document.getElementById('upiIdDisplay');
+  if (span) span.innerText = UNIVERSAL_UPI_ID;
+}
+
+async function loadFirebaseConfig() {
+  try {
+    const appLinksSnap = await database.ref('config/appLinks').once('value');
+    currentAppLinks = appLinksSnap.val() || [];
+    const qrSnap = await database.ref('config/amountQrCodes').once('value');
+    amountQrCodes = qrSnap.val() || {};
+    const upiSnap = await database.ref('config/universalUpiId').once('value');
+    UNIVERSAL_UPI_ID = upiSnap.val() || 'kimiapi92@oksbi';
+    const amtSnap = await database.ref('config/predefinedAmounts').once('value');
+    predefinedAmounts = amtSnap.val() || [50,100,200,300,500,1000,1500,2000,5000,10000,20000,50000];
+    const fallbackSnap = await database.ref('config/customAmountQrFallback').once('value');
+    customAmountQrFallback = fallbackSnap.val() || 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjfsfEFOY0tOTtp-eJFUUjZ2cDYyFDna-91Gu421llz_3esGgM4q3PT9jJqx8QLlA6pl2GIGbsrZE-o03UKqkHR9j3AlbodUit6G2aVR97kZ-djMUS9XA3N4HgstLmh3pdHqtnT3M_ApmjG6sG6FY28XPRwdzExjBX_ZcgyClooGwHGM-546YVPBXFZjSo/s500/1000110947.png';
+    updateUpiDisplay();  // <-- update the displayed UPI ID
+    console.log('Firebase config loaded');
+  } catch (error) {
+    console.error('Error loading Firebase config:', error);
+    setDefaultConfig();
+  }
+}
+
+function setDefaultConfig() {
+  currentAppLinks = [];
+  amountQrCodes = { /* defaults */ };
+  UNIVERSAL_UPI_ID = 'kimiapi92@oksbi';
+  predefinedAmounts = [50,100,200,300,500,1000,1500,2000,5000,10000,20000,50000];
+  customAmountQrFallback = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjfsfEFOY0tOTtp-eJFUUjZ2cDYyFDna-91Gu421llz_3esGgM4q3PT9jJqx8QLlA6pl2GIGbsrZE-o03UKqkHR9j3AlbodUit6G2aVR97kZ-djMUS9XA3N4HgstLmh3pdHqtnT3M_ApmjG6sG6FY28XPRwdzExjBX_ZcgyClooGwHGM-546YVPBXFZjSo/s500/1000110947.png';
+  updateUpiDisplay();
+}
+
+// ==================== APP LOGIC (adapted for HTML) ====================
+let currentAmount = 200;
+let currentQrUrl = '';
+let currentDeposits = [];
+
+function generateSecureRandomDigits(length) {
+  const array = new Uint8Array(length);
+  crypto.getRandomValues(array);
+  let result = '';
+  for (let i = 0; i < length; i++) result += array[i] % 10;
+  return result;
+}
+function generateTransactionId() {
+  return 'DOR' + generateSecureRandomDigits(12) + new Date().getDate().toString().padStart(2,'0');
+}
+function checkAuth() {
+  return new Promise((resolve, reject) => {
+    auth.onAuthStateChanged(user => user ? resolve(user) : (reject('Not authenticated'), window.location.href='index.html'));
+  });
+}
+function calculateBonus(amount) { return Math.round((amount/50)*2.5*100)/100; }
+
+// Modified selectAmount to accept event (passed from HTML)
+function selectAmount(amount, evt) {
+  playSound('click');
+  const buttons = document.querySelectorAll('.amountoptions');
+  buttons.forEach(btn => btn.classList.remove('selected'));
+  if (evt && evt.target) evt.target.classList.add('selected');
+  else {
+    // fallback: find button by value (rare)
+    buttons.forEach(btn => { if(btn.textContent.trim() == amount) btn.classList.add('selected'); });
+  }
+  document.getElementById('amountbox').value = amount;
+  updateAmountDetails(amount);
+  document.getElementById('amountError').style.display = 'none';
+}
+
+function validateCustomAmount() {
+  const input = document.getElementById('amountbox');
+  const err = document.getElementById('amountError');
+  const amt = parseInt(input.value);
+  document.querySelectorAll('.amountoptions').forEach(b => b.classList.remove('selected'));
+  if (isNaN(amt) || amt < 50 || amt > 50000 || amt % 50 !== 0) {
+    err.textContent = amt<50?'Min ₹50': amt>50000?'Max ₹50000':'Must be multiple of ₹50';
+    err.style.display = 'block';
+    resetAmountDetails();
+    return false;
+  }
+  err.style.display = 'none';
+  updateAmountDetails(amt);
+  return true;
+}
+function updateAmountDetails(amount) {
+  currentAmount = amount;
+  document.getElementById('selectedAmountDisplay').innerText = `Selected Amount: ₹${amount}`;
+  document.getElementById('depositamount').innerText = amount.toFixed(2);
+  document.getElementById('bonusamount').innerText = calculateBonus(amount).toFixed(2);
+}
+function resetAmountDetails() {
+  currentAmount = 0;
+  document.getElementById('selectedAmountDisplay').innerText = 'Selected Amount: 0';
+  document.getElementById('depositamount').innerText = '0.00';
+  document.getElementById('bonusamount').innerText = '0.00';
+}
+
+function openDepositModal() {
+  playSound('click');
+  if (currentAmount < 50 || currentAmount > 50000 || currentAmount % 50 !== 0) {
+    showMessage('Please select a valid amount (₹50–50000, multiples of 50)');
+    return;
+  }
+  checkAuth().then(user => {
+    document.getElementById('appTitle').innerText = `Payable Amount: ₹${currentAmount}`;
+    if (predefinedAmounts.includes(currentAmount) && amountQrCodes[currentAmount]) {
+      currentQrUrl = amountQrCodes[currentAmount];
+    } else {
+      currentQrUrl = customAmountQrFallback;
+    }
+    document.getElementById('paymentQr').src = currentQrUrl;
+    document.getElementById('appModal').style.display = 'block';
+  }).catch(e => showMessage('Please login first'));
+}
+
+function closeModal() { playSound('modalClose'); document.getElementById('appModal').style.display = 'none'; document.getElementById('reviewBox').value = ''; }
+
+function showMessage(msg, showUtr = false) {
+  if (msg.toLowerCase().includes('success')) playSound('success'); else if (msg.toLowerCase().includes('please')||msg.toLowerCase().includes('error')) playSound('alert'); else playSound('click');
+  document.getElementById('messageText').innerText = msg;
+  document.getElementById('messageTitle').innerText = showUtr ? 'UTR record' : 'alert';
+  document.getElementById('utrList').style.display = showUtr ? 'block' : 'none';
+  document.getElementById('messageModal').style.display = 'block';
+}
+function closeMessageModal() { playSound('modalClose'); document.getElementById('messageModal').style.display = 'none'; document.getElementById('utrList').style.display = 'none'; }
+
+window.onclick = function (e) {
+  if (e.target === document.getElementById('appModal')) closeModal();
+  else if (e.target === document.getElementById('messageModal')) closeMessageModal();
+  else if (e.target === document.getElementById('depositHistoryModal')) closeDepositHistory();
+};
+
+function copyText(text) {
+  playSound('copy');
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    if (btn && btn.classList) { btn.classList.add('copied'); setTimeout(() => btn.classList.remove('copied'), 2000); }
+    showMessage('UPI ID copied to clipboard!');
+  });
+}
+
+function checkUtrExists(utr) {
+  return database.ref('depositRequests').orderByChild('utr').equalTo(utr).once('value').then(s => s.exists());
+}
+function syncWithFirebase(utr, uid, amount) {
+  const tid = generateTransactionId();
+  const bonus = calculateBonus(amount);
+  return database.ref('depositRequests').push({
+    uid, utr, amount, bonusAmount: bonus, timestamp: firebase.database.ServerValue.TIMESTAMP,
+    status: 'pending', processed: false, transactionId: tid
+  }).then(() => { playSound('success'); showMessage('Deposit request submitted successfully!'); });
+}
+
+function submitReview() {
+  playSound('click');
+  checkAuth().then(user => {
+    const rev = document.getElementById('reviewBox').value.trim();
+    if (!/^\d{12}$/.test(rev)) { showMessage('Please enter a valid 12-digit UTR code!'); return; }
+    checkUtrExists(rev).then(exists => {
+      if (exists) { showMessage('This UTR code has already been submitted.'); return; }
+      syncWithFirebase(rev, user.uid, currentAmount).then(() => {
+        document.getElementById('reviewBox').value = '';
+        closeModal();
+        resetAmountDetails();
+        document.querySelectorAll('.amountoptions').forEach(b => b.classList.remove('selected'));
+        document.getElementById('amountbox').value = '';
+      }).catch(e => showMessage('Submission failed. Try again.'));
+    }).catch(e => showMessage('Error verifying UTR.'));
+  }).catch(e => showMessage('Please login to submit UTR'));
+}
+
+function viewDepositHistory() {
+  playSound('click');
+  checkAuth().then(user => {
+    showMessage('Loading deposit history...');
+    database.ref('depositRequests').orderByChild('uid').equalTo(user.uid).once('value').then(snap => {
+      currentDeposits = [];
+      snap.forEach(c => {
+        const d = c.val();
+        currentDeposits.push({
+          id: d.transactionId || c.key,
+          amount: d.amount,
+          utr: d.utr,
+          status: d.status || 'pending',
+          bonusAmount: d.bonusAmount || 0,
+          timestamp: d.timestamp || 0
+        });
+      });
+      if (currentDeposits.length === 0) { showMessage('No deposit history found'); return; }
+      currentDeposits.sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+      displayDepositsAsCards();
+      document.getElementById('messageModal').style.display = 'none';
+      document.getElementById('depositHistoryModal').style.display = 'block';
+    }).catch(e => showMessage('Failed to load history'));
+  }).catch(e => showMessage('Please login to view history'));
+}
+
+function displayDepositsAsCards() {
+  const container = document.getElementById('depositCardsContainer');
+  container.innerHTML = '';
+  if (currentDeposits.length === 0) {
+    container.innerHTML = '<div class="empty-deposit"><i class="fas fa-inbox"></i><div>No deposits found</div></div>';
+    return;
+  }
+  currentDeposits.forEach(dep => {
+    let statusClass = 'status-pending', statusText = 'Pending';
+    if (dep.status === 'processing') { statusClass = 'status-processing'; statusText = 'Processing'; }
+    else if (dep.status === 'approved' || dep.status === 'success') { statusClass = 'status-success'; statusText = 'Success'; }
+    else if (dep.status === 'failed') { statusClass = 'status-failed'; statusText = 'Failed'; }
+    const timeStr = dep.timestamp ? new Date(dep.timestamp).toLocaleString('en-IN', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true}) : 'N/A';
+    const card = document.createElement('div');
+    card.className = 'deposit-card';
+    card.innerHTML = `
+      <div class="card-row"><div class="amount-section">₹${dep.amount}</div><div class="status-section ${statusClass}">${statusText}</div></div>
+      <div class="card-row"><div class="code-section">${dep.utr}<button class="copy-btn-small" onclick="playSound('copy'); navigator.clipboard.writeText('${dep.utr}')"><i class="fas fa-copy"></i></button></div><div class="code-section">${dep.id.length>18?dep.id.substring(0,18):dep.id}<button class="copy-btn-small" onclick="playSound('copy'); navigator.clipboard.writeText('${dep.id}')"><i class="fas fa-copy"></i></button></div></div>
+      <div class="card-row bottom-section"><div class="datetime">${timeStr}</div><button class="support-btn" onclick="playSound('click'); contactSupport('${dep.id}')"><i class="fas fa-headset"></i> Support</button></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function closeDepositHistory() { playSound('modalClose'); document.getElementById('depositHistoryModal').style.display = 'none'; }
+function contactSupport(tid) { playSound('click'); window.location.href = `feedback.html`; }
+
+function setupDepositStatusListener() {
+  checkAuth().then(user => {
+    database.ref('depositRequests').orderByChild('uid').equalTo(user.uid).on('child_changed', snap => {
+      const d = snap.val();
+      if ((d.status === 'approved' || d.status === 'success') && !d.processed) {
+        showMessage(`Deposit of ₹${d.amount} has been approved and credited!`);
+      }
+    });
+  }).catch(()=>{});
+}
+window.addEventListener('load', setupDepositStatusListener);
+
+// ========== INIT ==========
+document.addEventListener('DOMContentLoaded', function() {
+  loadFirebaseConfig().then(() => {
+    const amtInput = document.getElementById('amountbox');
+    amtInput.addEventListener('blur', validateCustomAmount);
+    amtInput.addEventListener('keypress', e => { if(e.key==='Enter') validateCustomAmount(); });
+    amtInput.value = 200;
+    updateAmountDetails(200);
+    // Highlight default 200 button (already has class 'selected' in HTML)
+    setTimeout(initializeAudioSystem, 1000);
+  });
+});
+
+// ========== PAYMENT METHODS INLINE SCRIPT (adapted to avoid conflicts) ==========
+(function() {
+  const methods = document.querySelectorAll('#paymentMethods .method');
+  const clickSFX = new Audio('https://audio.jukehost.co.uk/93zIHUwOUTFF1mpNMJlB1c647rqFsgEg');
+  clickSFX.volume = 0.3;
+  function setActive(method) {
+    methods.forEach(m => { m.style.background = 'rgba(0,0,0,0.5)'; m.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,0.05)'; });
+    method.style.background = 'linear-gradient(180deg, rgba(108,11,195,0.5), rgba(158,0,202,0.6))';
+    method.style.boxShadow = '0 .51px 0 rgba(0,0,0,0.35), 0 1.5px 0 rgba(0,0,0,0.35)';
+  }
+  methods.forEach(m => {
+    m.addEventListener('click', function(e) {
+      clickSFX.currentTime = 0; clickSFX.play().catch(()=>{});
+      setActive(this);
+    });
+  });
+  if (methods.length) setActive(methods[0]);
+})();
+</script>
+<!-- END OF SCRIPT -->
+</body>
+</html>
